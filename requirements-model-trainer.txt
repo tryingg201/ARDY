@@ -1,6 +1,0 @@
-numpy==2.4.4
-pandas==3.0.2
-scikit-learn==1.8.0
-xgboost==3.2.0
-tensorflow-cpu==2.21.0
-Pillow==12.2.0
