@@ -1,0 +1,6 @@
+# Dataset preparation only (not the model/API requirements in plant_doctor/requirements.txt).
+# Tested with Python 3.13, numpy 2.5, Pillow 13, opencv-python-headless 5.0.
+numpy>=2.0                    # np.bitwise_count
+Pillow>=10.0
+opencv-python-headless>=4.8   # only for find_same_leaf.py
+pandas>=2.0                   # only for the loading example in README.md

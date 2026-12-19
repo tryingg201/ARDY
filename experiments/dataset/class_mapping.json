@@ -36,15 +36,15 @@
     },
     "Apple leaf": {
       "class": "Apple___healthy",
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "Bell_pepper leaf spot": {
       "class": "Pepper__bell___Bacterial_spot",
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "Bell_pepper leaf": {
       "class": "Pepper__bell___healthy",
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "Corn Gray leaf spot": {
       "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
@@ -52,7 +52,7 @@
     },
     "Corn leaf blight": {
       "class": "Corn_(maize)___Northern_Leaf_Blight",
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "Corn rust leaf": {
       "class": "Corn_(maize)___Common_rust_",
@@ -92,7 +92,7 @@
     },
     "Tomato leaf": {
       "class": "Tomato_healthy",
-      "confidence": "probable"
+      "confidence": "verified"
     },
     "Tomato mold leaf": {
       "class": "Tomato_Leaf_Mold",

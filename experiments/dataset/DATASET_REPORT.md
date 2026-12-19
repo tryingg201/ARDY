@@ -12,41 +12,46 @@ Do not edit by hand: re-run the script. Seed = 42, split = 70/15/15 by leaf grou
 | Corrupt / non-image files | 1 |
 | Exact duplicates removed (same md5) | 22 |
 | **Usable images** | **34954** |
-| Distinct leaf groups | 27035 |
+| Source photos (file name without UUID, augmentation, `copy N`, `Leaf N.M` suffix) | 25902 |
+| **Leaf groups** (source photos + same-leaf links) | **21464** |
+| Same-leaf links applied: ORB (inliers >= 10) / manual same / manual different (veto) | 6387 / 21 / 6 |
+| Largest leaf group | 47 images |
 | Pre-augmented files (flip / rotate / etc. in file name) | 8926 |
 | Class imbalance (largest / smallest class) | 21.4 x |
 | Class order identical to legacy `treatments.json` | True |
 
 ## 2. Images per class and split
 
-| Class | Raw | Usable | Train | Val | Test | Leaf groups |
-|---|---:|---:|---:|---:|---:|---:|
-| Apple___Apple_scab | 1323 | 1323 | 927 | 199 | 197 | 411 |
-| Apple___Black_rot | 1980 | 1980 | 1385 | 296 | 299 | 617 |
-| Apple___Cedar_apple_rust | 1753 | 1753 | 1229 | 265 | 259 | 274 |
-| Apple___healthy | 2005 | 1997 | 1399 | 299 | 299 | 1458 |
-| Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot | 1640 | 1640 | 1150 | 246 | 244 | 511 |
-| Corn_(maize)___Common_rust_ | 1905 | 1905 | 1333 | 287 | 285 | 1143 |
-| Corn_(maize)___Northern_Leaf_Blight | 1905 | 1905 | 1333 | 287 | 285 | 917 |
-| Corn_(maize)___healthy | 1857 | 1857 | 1300 | 278 | 279 | 1110 |
-| Pepper__bell___Bacterial_spot | 995 | 995 | 697 | 149 | 149 | 995 |
-| Pepper__bell___healthy | 1476 | 1476 | 1033 | 222 | 221 | 1476 |
-| Potato___Early_blight | 998 | 998 | 698 | 150 | 150 | 998 |
-| Potato___Late_blight | 998 | 998 | 698 | 150 | 150 | 998 |
-| Potato___healthy | 150 | 150 | 105 | 23 | 22 | 150 |
-| Tomato_Bacterial_spot | 2125 | 2125 | 1487 | 319 | 319 | 2125 |
-| Tomato_Early_blight | 998 | 998 | 698 | 150 | 150 | 998 |
-| Tomato_Late_blight | 1907 | 1899 | 1329 | 285 | 285 | 1899 |
-| Tomato_Leaf_Mold | 950 | 950 | 665 | 143 | 142 | 950 |
-| Tomato_Septoria_leaf_spot | 1769 | 1769 | 1238 | 266 | 265 | 1769 |
-| Tomato_Spider_mites_Two_spotted_spider_mite | 1674 | 1674 | 1172 | 251 | 251 | 1674 |
-| Tomato__Target_Spot | 1402 | 1402 | 982 | 210 | 210 | 1402 |
-| Tomato__Tomato_YellowLeaf__Curl_Virus | 3207 | 3206 | 2244 | 481 | 481 | 3206 |
-| Tomato__Tomato_mosaic_virus | 371 | 371 | 260 | 56 | 55 | 371 |
-| Tomato_healthy | 1589 | 1583 | 1108 | 238 | 237 | 1583 |
-| **Total** | 34977 | 34954 | 24470 | 5250 | 5234 | 27035 |
+`Val orig` / `Test orig` = rows in `val_original.csv` / `test_original.csv` (no pre-augmented copies). Report the main results on these.
 
-Augmented files per split: train 6258, val 1338, test 1330.
+| Class | Raw | Usable | Train | Val | Test | Val orig | Test orig | Leaf groups | Largest group |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Apple___Apple_scab | 1323 | 1323 | 925 | 204 | 194 | 46 | 47 | 312 | 21 |
+| Apple___Black_rot | 1980 | 1980 | 1387 | 297 | 296 | 77 | 77 | 399 | 47 |
+| Apple___Cedar_apple_rust | 1753 | 1753 | 1224 | 263 | 266 | 35 | 29 | 246 | 24 |
+| Apple___healthy | 2005 | 1997 | 1399 | 299 | 299 | 189 | 197 | 1383 | 7 |
+| Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot | 1640 | 1640 | 1151 | 245 | 244 | 54 | 58 | 365 | 18 |
+| Corn_(maize)___Common_rust_ | 1905 | 1905 | 1333 | 286 | 286 | 136 | 145 | 1069 | 10 |
+| Corn_(maize)___Northern_Leaf_Blight | 1905 | 1905 | 1336 | 284 | 285 | 114 | 106 | 681 | 13 |
+| Corn_(maize)___healthy | 1857 | 1857 | 1301 | 278 | 278 | 147 | 140 | 514 | 15 |
+| Pepper__bell___Bacterial_spot | 995 | 995 | 697 | 149 | 149 | 149 | 149 | 717 | 13 |
+| Pepper__bell___healthy | 1476 | 1476 | 1034 | 220 | 222 | 220 | 222 | 771 | 10 |
+| Potato___Early_blight | 998 | 998 | 698 | 150 | 150 | 150 | 150 | 957 | 3 |
+| Potato___Late_blight | 998 | 998 | 698 | 150 | 150 | 150 | 150 | 976 | 2 |
+| Potato___healthy | 150 | 150 | 105 | 22 | 23 | 22 | 23 | 125 | 3 |
+| Tomato_Bacterial_spot | 2125 | 2125 | 1487 | 319 | 319 | 319 | 319 | 1887 | 5 |
+| Tomato_Early_blight | 998 | 998 | 698 | 150 | 150 | 150 | 150 | 984 | 3 |
+| Tomato_Late_blight | 1907 | 1899 | 1330 | 285 | 284 | 285 | 284 | 1240 | 12 |
+| Tomato_Leaf_Mold | 950 | 950 | 665 | 143 | 142 | 143 | 142 | 934 | 3 |
+| Tomato_Septoria_leaf_spot | 1769 | 1769 | 1238 | 266 | 265 | 266 | 265 | 1271 | 10 |
+| Tomato_Spider_mites_Two_spotted_spider_mite | 1674 | 1674 | 1172 | 251 | 251 | 251 | 251 | 1671 | 2 |
+| Tomato__Target_Spot | 1402 | 1402 | 982 | 210 | 210 | 210 | 210 | 1402 | 1 |
+| Tomato__Tomato_YellowLeaf__Curl_Virus | 3207 | 3206 | 2244 | 481 | 481 | 481 | 481 | 2012 | 20 |
+| Tomato__Tomato_mosaic_virus | 371 | 371 | 261 | 55 | 55 | 55 | 55 | 196 | 5 |
+| Tomato_healthy | 1589 | 1583 | 1108 | 238 | 237 | 238 | 237 | 1352 | 4 |
+| **Total** | 34977 | 34954 | 24473 | 5245 | 5236 | 3887 | 3887 | 21464 | |
+
+Augmented files per split: train 6219, val 1358, test 1349.
 
 ## 3. Data-leakage checks (after splitting)
 
@@ -54,10 +59,12 @@ Augmented files per split: train 6258, val 1338, test 1330.
 |---|---:|
 | Leaf group present in more than one split | 0 |
 | Identical file (md5) in more than one split | 0 |
-| Same original photo name in more than one split | 0 |
-| Perceptual-hash (dHash) near-duplicate pairs across splits, Hamming <= 0 / 1 / 2 / 3 / 4 | 0 / 0 / 4 / 12 / 27 |
+| Same source photo in more than one split | 0 |
+| ORB same-leaf link (inliers >= 10) across splits | 0 |
+| dHash near-duplicate pairs across splits, Hamming <= 0 / 1 / 2 / 3 / 4 | 0 / 0 / 0 / 0 / 2 |
+| ... of which reviewed by eye | different_leaf: 2 |
 
-The remaining dHash hits are consecutive photos of similar leaves (e.g. `JR_HL 8690` vs `JR_HL 8692`), see `near_duplicate_examples.json`. They are a handful of pairs out of 34954 images and cannot be removed without a manual review.
+Every remaining cross-split dHash pair is listed in `manifests/cross_split_near_duplicates.csv` with its review decision (`near_duplicate_review.csv`). See section 6 for how the same-leaf links were found and checked.
 
 ## 4. PlantDoc (external test set)
 
@@ -67,31 +74,58 @@ The remaining dHash hits are consecutive photos of similar leaves (e.g. `JR_HL 8
 | Images in classes shared with our dataset | 1749 (PlantDoc train folder: 1592, PlantDoc test folder: 157) |
 | Images in PlantDoc-only classes (excluded) | 829 |
 | Exact / dHash-identical overlap with our dataset | 0 |
+| Duplicate sets inside PlantDoc (same photo; md5-identical sets) | 84 (12) |
+| Shared-class images dropped: extra copy of a duplicate / copies with conflicting labels | 33 / 72 |
+| **Images used for external evaluation** (`plantdoc_eval.csv`) | **1644** (PlantDoc train folder: 1497, test folder: 147) |
 
 Shared classes and image counts:
 
-| Our class | PlantDoc images |
-|---|---:|
-| Apple___Apple_scab | 93 |
-| Apple___Cedar_apple_rust | 89 |
-| Apple___healthy | 91 |
-| Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot | 68 |
-| Corn_(maize)___Common_rust_ | 116 |
-| Corn_(maize)___Northern_Leaf_Blight | 192 |
-| Pepper__bell___Bacterial_spot | 71 |
-| Pepper__bell___healthy | 61 |
-| Potato___Early_blight | 117 |
-| Potato___Late_blight | 105 |
-| Tomato_Bacterial_spot | 110 |
-| Tomato_Early_blight | 88 |
-| Tomato_Late_blight | 111 |
-| Tomato_Leaf_Mold | 91 |
-| Tomato_Septoria_leaf_spot | 151 |
-| Tomato_Spider_mites_Two_spotted_spider_mite | 2 |
-| Tomato__Tomato_YellowLeaf__Curl_Virus | 76 |
-| Tomato__Tomato_mosaic_virus | 54 |
-| Tomato_healthy | 63 |
+| Our class | PlantDoc images | Used for evaluation |
+|---|---:|---:|
+| Apple___Apple_scab | 93 | 92 |
+| Apple___Cedar_apple_rust | 89 | 89 |
+| Apple___healthy | 91 | 89 |
+| Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot | 68 | 63 |
+| Corn_(maize)___Common_rust_ | 116 | 115 |
+| Corn_(maize)___Northern_Leaf_Blight | 192 | 181 |
+| Pepper__bell___Bacterial_spot | 71 | 67 |
+| Pepper__bell___healthy | 61 | 61 |
+| Potato___Early_blight | 117 | 98 |
+| Potato___Late_blight | 105 | 92 |
+| Tomato_Bacterial_spot | 110 | 105 |
+| Tomato_Early_blight | 88 | 74 |
+| Tomato_Late_blight | 111 | 100 |
+| Tomato_Leaf_Mold | 91 | 90 |
+| Tomato_Septoria_leaf_spot | 151 | 138 |
+| Tomato_Spider_mites_Two_spotted_spider_mite | 2 | 2 |
+| Tomato__Tomato_YellowLeaf__Curl_Virus | 76 | 72 |
+| Tomato__Tomato_mosaic_virus | 54 | 53 |
+| Tomato_healthy | 63 | 63 |
+
+The same photo appears under different PlantDoc labels in these folder combinations (all copies excluded): Bell_pepper leaf spot vs Tomato Septoria leaf spot; Corn Gray leaf spot vs Corn leaf blight; Potato leaf early blight vs Potato leaf late blight; Potato leaf early blight vs Potato leaf late blight vs Tomato leaf late blight; Potato leaf early blight vs Tomato Early blight leaf; Potato leaf early blight vs Tomato Septoria leaf spot; Potato leaf early blight vs Tomato leaf late blight; Potato leaf late blight vs Tomato Early blight leaf; Potato leaf late blight vs Tomato leaf late blight; Tomato Early blight leaf vs Tomato Septoria leaf spot; Tomato Early blight leaf vs Tomato leaf late blight; Tomato Septoria leaf spot vs Tomato leaf bacterial spot; Tomato leaf mosaic virus vs Tomato leaf yellow virus; Tomato leaf yellow virus vs Tomato mold leaf.
 
 Our classes with **no** PlantDoc counterpart (cannot be evaluated externally): `Apple___Black_rot`, `Corn_(maize)___healthy`, `Potato___healthy`, `Tomato__Target_Spot`.
 
 PlantDoc-only classes (excluded from evaluation): Blueberry leaf, Cherry leaf, Peach leaf, Raspberry leaf, Soyabean leaf, Squash Powdery mildew leaf, Strawberry leaf, grape leaf, grape leaf black rot.
+
+## 5. PlantDoc class-mapping review
+
+The five name-only mappings were checked on 18 random images per folder (seed 5, both PlantDoc folders):
+
+| PlantDoc folder | Our class | Images | Verdict |
+|---|---|---:|---|
+| Apple leaf | Apple___healthy | 91 | Correct: healthy apple foliage. Noise: about a third of the sample are stock photos where the apple fruit is the main subject. |
+| Bell_pepper leaf spot | Pepper__bell___Bacterial_spot | 71 | Correct: bacterial-spot lesions on pepper leaves (one image is a Xanthomonas slide). |
+| Bell_pepper leaf | Pepper__bell___healthy | 61 | Correct: mostly healthy pepper plants. Noise: some whole-plant shots with yellowing, one black-pepper (Piper) stock photo. |
+| Corn leaf blight | Corn_(maize)___Northern_Leaf_Blight | 192 | Correct: long cigar-shaped NLB lesions. Noise: a few images look like rust or gray leaf spot. |
+| Tomato leaf | Tomato_healthy | 63 | Correct: healthy tomato foliage. Noise: drawings/silhouettes and whole-plant scenes. |
+
+All five are kept (`mapping_confidence = verified`). The noise is a property of PlantDoc (web-scraped), not of the mapping; it lowers external scores for every model equally.
+
+## 6. How same-leaf images were found
+
+1. **Manual review of the 27 cross-split dHash pairs** (Hamming <= 4) of the first split: 21 were the same leaf photographed twice, 6 were different leaves (`near_duplicate_review.csv`).
+2. **File-name variants.** The review showed two naming patterns that the first grouping missed: `... copy`, `... copy 2` (crops of one field photo, Corn classes) and `Leaf 388.1`, `Leaf 35.1 Day 13` (re-shots of one leaf, Tomato classes). They are now part of the source-photo name.
+3. **Re-shots under other photo numbers** (`JR_HL 8690` / `JR_HL 8692`). `find_same_leaf.py` scores candidate pairs inside each class (photo numbers 1-5 apart, or dHash <= 12) with ORB keypoints + RANSAC. Visual calibration on random samples: pairs with >= 10 inliers were almost always the same leaf, also at dHash 11-16; random pairs of unrelated photos reach >= 10 inliers in 0.3% of cases, mostly texture-only Corn close-ups. A false link only makes a group larger, so it cannot cause leakage.
+
+**Known limit:** same-leaf photos whose numbers are far apart and whose dHash differs by more than 12 are not searched (an all-pairs search is ~25 M pairs). Random sampling found a few such pairs, so the test set can still contain a small number of leaves also seen in training. A CNN-embedding nearest-neighbour search on a GPU would close this gap.
