@@ -1,0 +1,106 @@
+{
+  "classes": [
+    "Apple___Apple_scab",
+    "Apple___Black_rot",
+    "Apple___Cedar_apple_rust",
+    "Apple___healthy",
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "Corn_(maize)___Common_rust_",
+    "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn_(maize)___healthy",
+    "Pepper__bell___Bacterial_spot",
+    "Pepper__bell___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Tomato_Bacterial_spot",
+    "Tomato_Early_blight",
+    "Tomato_Late_blight",
+    "Tomato_Leaf_Mold",
+    "Tomato_Septoria_leaf_spot",
+    "Tomato_Spider_mites_Two_spotted_spider_mite",
+    "Tomato__Target_Spot",
+    "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "Tomato__Tomato_mosaic_virus",
+    "Tomato_healthy"
+  ],
+  "num_classes": 23,
+  "plantdoc_to_plantvillage": {
+    "Apple Scab Leaf": {
+      "class": "Apple___Apple_scab",
+      "confidence": "exact"
+    },
+    "Apple rust leaf": {
+      "class": "Apple___Cedar_apple_rust",
+      "confidence": "exact"
+    },
+    "Apple leaf": {
+      "class": "Apple___healthy",
+      "confidence": "probable"
+    },
+    "Bell_pepper leaf spot": {
+      "class": "Pepper__bell___Bacterial_spot",
+      "confidence": "probable"
+    },
+    "Bell_pepper leaf": {
+      "class": "Pepper__bell___healthy",
+      "confidence": "probable"
+    },
+    "Corn Gray leaf spot": {
+      "class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "confidence": "exact"
+    },
+    "Corn leaf blight": {
+      "class": "Corn_(maize)___Northern_Leaf_Blight",
+      "confidence": "probable"
+    },
+    "Corn rust leaf": {
+      "class": "Corn_(maize)___Common_rust_",
+      "confidence": "exact"
+    },
+    "Potato leaf early blight": {
+      "class": "Potato___Early_blight",
+      "confidence": "exact"
+    },
+    "Potato leaf late blight": {
+      "class": "Potato___Late_blight",
+      "confidence": "exact"
+    },
+    "Tomato Early blight leaf": {
+      "class": "Tomato_Early_blight",
+      "confidence": "exact"
+    },
+    "Tomato Septoria leaf spot": {
+      "class": "Tomato_Septoria_leaf_spot",
+      "confidence": "exact"
+    },
+    "Tomato leaf bacterial spot": {
+      "class": "Tomato_Bacterial_spot",
+      "confidence": "exact"
+    },
+    "Tomato leaf late blight": {
+      "class": "Tomato_Late_blight",
+      "confidence": "exact"
+    },
+    "Tomato leaf mosaic virus": {
+      "class": "Tomato__Tomato_mosaic_virus",
+      "confidence": "exact"
+    },
+    "Tomato leaf yellow virus": {
+      "class": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "confidence": "exact"
+    },
+    "Tomato leaf": {
+      "class": "Tomato_healthy",
+      "confidence": "probable"
+    },
+    "Tomato mold leaf": {
+      "class": "Tomato_Leaf_Mold",
+      "confidence": "exact"
+    },
+    "Tomato two spotted spider mites leaf": {
+      "class": "Tomato_Spider_mites_Two_spotted_spider_mite",
+      "confidence": "exact"
+    }
+  }
+}
