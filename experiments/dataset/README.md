@@ -1,78 +1,100 @@
-# Dataset preparation (branch `feature/dataset`)
+# Dataset (branch `feature/dataset`)
 
-All numbers: [`DATASET_REPORT.md`](DATASET_REPORT.md). Nothing under `plant_doctor/` or the PlantDoc clone is modified or deleted.
+> **Frozen on 2026-12-20 at commit `24f9065`.** The splits and the 23-class mapping must not change without agreement of the whole team (see [Frozen split](#frozen-split)). `experiments/abcl` pins this commit.
 
-## Reproduce
+## Where everything is
+
+| Need | File |
+|---|---|
+| Train / val / test lists | `manifests/train.csv`, `val.csv`, `test.csv` |
+| **Main evaluation** (no pre-augmented copies) | `manifests/val_original.csv` (model selection), `manifests/test_original.csv` (results) |
+| **External evaluation** (PlantDoc) | `manifests/plantdoc_eval.csv`. Report 18 classes: drop spider mites |
+| 23 classes in output order + PlantDoc mapping | `class_mapping.json` |
+| PlantDoc mapping review, excluded classes and reasons | [`PLANTDOC_MAPPING.md`](PLANTDOC_MAPPING.md) |
+| Statistics (totals, per split, per class, distribution, exclusions) | [`DATASET_STATISTICS.md`](DATASET_STATISTICS.md), `statistics/*.csv`, `statistics/class_distribution.png` |
+| Leakage report | [`LEAKAGE_REPORT.md`](LEAKAGE_REPORT.md) |
+| Source, preprocessing, augmentation, split method | [`DATA_CARD.md`](DATA_CARD.md) |
+| Pipeline details and first audit | [`DATASET_REPORT.md`](DATASET_REPORT.md) (generated) |
+| Freeze fingerprints | `SPLITS_LOCK.json` |
+
+## Run it (Mazen, everyone)
+
+Same commands on Windows, Linux, macOS and Colab. Run them from the repository root.
 
 ```bash
+git clone https://github.com/tryingg201/ARDY.git && cd ARDY
+git checkout feature/dataset            # after the PR is merged: deep-learning
+
+python -m venv .venv                    # optional; Windows: .venv\Scripts\activate, else: source .venv/bin/activate
 pip install -r experiments/dataset/requirements.txt
-python experiments/dataset/fetch_plantdoc.py                 # PlantDoc @ 5467f60 -> data/external/PlantDoc-Dataset (git-ignored, ~1 GB)
 
-# optional, ~6 min on 2 CPU cores: recompute the committed link files
-python experiments/dataset/find_same_leaf.py --plantdoc-dir data/external/PlantDoc-Dataset
+# 1. Check that your copy of the frozen split is intact (seconds, no download)
+python experiments/dataset/verify_dataset.py
 
-python experiments/dataset/prepare_dataset.py --plantdoc-dir data/external/PlantDoc-Dataset   # ~1 min
-python experiments/dataset/verify_dataset.py  --plantdoc-dir data/external/PlantDoc-Dataset   # must print ALL CHECKS PASSED
+# 2. External data: PlantDoc at the pinned commit -> data/external/PlantDoc-Dataset (git-ignored, ~1 GB)
+python experiments/dataset/fetch_plantdoc.py
+
+# 3. Rebuild the split from the images and confirm it is byte-identical (~1-2 min)
+python experiments/dataset/prepare_dataset.py --plantdoc-dir data/external/PlantDoc-Dataset
+git status --short experiments/dataset   # must print nothing
+python experiments/dataset/verify_dataset.py --plantdoc-dir data/external/PlantDoc-Dataset --hash   # ALL CHECKS PASSED
+
+# 4. Optional
+python experiments/dataset/make_statistics.py   # statistics from the manifests: same tables everywhere; the PNG chart can differ byte-wise between machines (fonts)
+python experiments/dataset/leakage_audit.py --plantdoc-dir data/external/PlantDoc-Dataset   # ~10 min, needs OpenCV
+python experiments/dataset/find_same_leaf.py --plantdoc-dir data/external/PlantDoc-Dataset  # ~6 min, needs OpenCV; only to rebuild the link files
 ```
 
-`same_leaf_links.csv` and `plantdoc_duplicate_links.csv` are committed, so `prepare_dataset.py` reproduces the split byte-for-byte without OpenCV. Re-running `find_same_leaf.py` with another OpenCV version can change a few link scores; commit the new files if you do.
+If step 3 shows changes, stop and tell the team: do not commit them.
 
-On Colab, clone the repo, `cd` into it and run the same commands (`--dest /content/PlantDoc-Dataset` is fine too).
+Tested to give byte-identical output from a clean checkout with Python 3.11 / numpy 1.26 / Pillow 10.4, Python 3.11 / numpy 2.0 / Pillow 10.4, Python 3.12 / numpy 2.2 / Pillow 11.3 (Colab-like) and Python 3.13 / numpy 2.5 / Pillow 13.0 (the ABCL pins). `prepare_dataset.py` needs only numpy and Pillow. `same_leaf_links.csv` and `plantdoc_duplicate_links.csv` are committed, so OpenCV is not needed to reproduce the split.
 
-PlantDoc: `https://github.com/pratikkayal/PlantDoc-Dataset`, CC BY 4.0.
+Windows notes: `.gitattributes` keeps the CSV/JSON files LF so the SHA-256 values match. The longest path is 157 characters, and no two files differ only by case.
 
-## What was found
-
-- `plant_doctor/Dataset/Dataset/` is a byte-identical copy of `plant_doctor/Dataset/<class>/` (34,977 files each). Only the top-level copy is used. Deleting the nested copy should be a separate, reviewed PR.
-- 1 non-image file (`svn-r6Yb5c`) and 22 exact duplicates (same md5, never across classes) are excluded: `manifests/removed_files.csv`.
-- The data is PlantVillage with **pre-augmented copies** (`_flipLR`, `_flipTB`, `_90deg`, `_180deg`, `_270deg`, `_new30degFlipLR/TB`, `_newGRR`, `_newPixel25`): 8,926 of 34,954 usable images.
-- **Several photos of the same leaf** under different names: `... copy` / `... copy 2` (crops of one photo, Corn), `Leaf 388.1` (re-shot, Tomato), and consecutive camera numbers (`JR_HL 8690` / `JR_HL 8692`). The first split put 415 such source photos (1,543 images) in two splits; now 0.
-- **PlantDoc** has 84 sets of copies of one photo (12 byte-identical). In 35 sets the copies carry different labels (e.g. the same photo as `Potato leaf late blight` and `Tomato leaf late blight`); those 72 images are excluded, and only one copy of the other sets is evaluated.
-
-## How the split avoids leakage
-
-1. Each image gets a *source photo* name: class + file name without UUID, augmentation suffix, `copy N` and `.N` re-shot suffix.
-2. Source photos are merged into *leaf groups* when they share an md5 or an identical dHash, when ORB + RANSAC finds >= 10 inliers (`same_leaf_links.csv`, from `find_same_leaf.py`), or when a person marked them as the same leaf (`near_duplicate_review.csv`). A manual `different_leaf` decision vetoes the automatic link for that pair.
-3. Whole leaf groups go to train / val / test (70 / 15 / 15, seed 42), balanced per class by image count.
-4. Checks after splitting: no leaf group, md5, source photo or ORB link in two splits; every remaining cross-split dHash pair (Hamming <= 4) was reviewed by eye as different leaves (`manifests/cross_split_near_duplicates.csv`).
-
-Known limit: re-shots whose photo numbers are far apart *and* look different to dHash are not searched; see report section 6.
-
-## Files
-
-| File | Use |
-|---|---|
-| `manifests/{train,val,test}.csv` | `path` (relative to `plant_doctor/Dataset/`), `class`, `class_idx`, `group_id`, `split`, `is_augmented`, `md5`, size, `source_key` |
-| `manifests/{val,test}_original.csv` | val / test without pre-augmented copies: **report main results on these** |
-| `manifests/all.csv` | the three splits together |
-| `manifests/plantdoc_eval.csv` | **external test set**: shared classes, one copy per duplicate set, label conflicts removed |
-| `manifests/plantdoc.csv` | every PlantDoc image with folder, mapped class, `mapping_confidence`, `dup_group`, `eval_status`, `use_for_eval` |
-| `manifests/cross_split_near_duplicates.csv` | remaining cross-split dHash pairs and their review decision |
-| `manifests/removed_files.csv` | corrupt and exact-duplicate files left out |
-| `class_mapping.json` | the 23 class names in `class_idx` order (same order as the legacy `treatments.json`) + PlantDoc mapping |
-| `near_duplicate_review.csv` | manual same-leaf / different-leaf decisions |
-| `same_leaf_links.csv`, `plantdoc_duplicate_links.csv` | output of `find_same_leaf.py` (ORB inliers, dHash distance) |
-| `stats.json` | raw numbers behind the report |
-
-Loading (framework-independent):
+Loading:
 
 ```python
-import pandas as pd
-root = "plant_doctor/Dataset/"
-train = pd.read_csv("experiments/dataset/manifests/train.csv")
-test = pd.read_csv("experiments/dataset/manifests/test_original.csv")
-paths, labels = (root + train["path"]).tolist(), train["class_idx"].tolist()
+import json, pandas as pd
+D = "experiments/dataset/"
+classes = json.load(open(D + "class_mapping.json"))["classes"]          # index = model output
+train = pd.read_csv(D + "manifests/train.csv")                          # path relative to plant_doctor/Dataset/
+test = pd.read_csv(D + "manifests/test_original.csv")
+x_train = ("plant_doctor/Dataset/" + train["path"]).tolist(); y_train = train["class_idx"].tolist()
 
-pd_root = "data/external/PlantDoc-Dataset/"
-ext = pd.read_csv("experiments/dataset/manifests/plantdoc_eval.csv")
-ext_paths, ext_labels = (pd_root + ext["path"]).tolist(), ext["mapped_class_idx"].tolist()
+ext = pd.read_csv(D + "manifests/plantdoc_eval.csv")                    # path relative to the PlantDoc clone
+ext = ext[ext["mapped_class"] != "Tomato_Spider_mites_Two_spotted_spider_mite"]   # 18-class protocol, 1,642 images
+x_ext = ("data/external/PlantDoc-Dataset/" + ext["path"]).tolist(); y_ext = ext["mapped_class_idx"].tolist()
 ```
 
-## Decisions the team still has to confirm
+## Rules for using the data
 
-1. **PlantDoc size.** Our models never train on PlantDoc, so I suggest `plantdoc_eval.csv` (1,644 images from both PlantDoc folders) as the external set, and also reporting the 147-image PlantDoc `test` folder subset.
-2. **PlantDoc label noise.** The 5 name-only mappings are correct, but those folders contain stock photos (apple fruit, drawings, a black-pepper plant). Kept as-is; report it as a limitation.
-3. **Main metrics on `val_original` / `test_original`** (3,887 images each). The full `val` / `test` with augmented copies can be reported as a secondary number.
-4. **Imbalance 21.4x** (Potato healthy 150 vs Tomato yellow-leaf-curl 3,206). Report macro-F1, not only accuracy; Mazen decides on class weights.
-5. **Not evaluable on PlantDoc:** Apple black rot, Corn healthy, Potato healthy, Tomato target spot. Spider mites has only 2 PlantDoc images.
-6. PlantVillage is lab-background; PlantDoc is in-the-wild. Expect a large external drop, and treat it as a result, not a bug.
+- **Augmentation only on training data.** val / test / PlantDoc get resize + normalisation only (DATA_CARD §3).
+- **PlantDoc only for external evaluation** in the agreed experiments: never for training, early stopping, hyperparameter or λ tuning, or BSS weights.
+- **Model selection on `val_original`**, final numbers on `test_original`; the full `val` / `test` is a secondary number.
+- **Macro-F1 is the primary metric** (class imbalance 21.4×); bootstrap by `group_id`.
+
+## Frozen split
+
+`SPLITS_LOCK.json` stores the SHA-256 of `class_mapping.json` and the nine manifest files. `verify_dataset.py` fails if any of them changes. `train.csv` has SHA-256 `13544f08…`, the value recorded in `experiments/abcl/evidence/cache_metadata.json`.
+
+To change the split or the mapping:
+1. Open an issue/PR that explains the problem with evidence.
+2. Get agreement from the whole team, because the ABCL cache and every trained checkpoint depend on these files.
+3. Make the change on a branch, run `verify_dataset.py --write-lock`, record the reason in this README, and re-run every affected experiment.
+
+Additive files (a new optional subset, for example) do not change the frozen files and need no re-freeze.
+
+## Pipeline
+
+| Script | Does | Writes |
+|---|---|---|
+| `prepare_dataset.py` | scan, exclude, leaf groups, split, manifests, report | `manifests/`, `class_mapping.json`, `stats.json`, `DATASET_REPORT.md` |
+| `find_same_leaf.py` | ORB + RANSAC same-leaf links (PlantVillage) and same-photo links (PlantDoc) | `same_leaf_links.csv`, `plantdoc_duplicate_links.csv` |
+| `verify_dataset.py` | 33+ consistency checks, including the freeze fingerprints | nothing (`--write-lock` only on an agreed change) |
+| `leakage_audit.py` | independent leakage audit | `leakage_audit.json`, `manifests/leakage_audit_flagged.csv` |
+| `make_statistics.py` | statistics tables and chart | `DATASET_STATISTICS.md`, `statistics/` |
+| `fetch_plantdoc.py` | download PlantDoc at commit `5467f60` | `data/external/PlantDoc-Dataset/` |
+
+Manual decisions are kept as data: `near_duplicate_review.csv` (same-leaf decisions used by the split) and `leakage_audit_review.csv` (verdicts on audit flags).
+
+Nothing under `plant_doctor/` or the PlantDoc clone is ever modified or deleted. The nested `plant_doctor/Dataset/Dataset/` duplicate can be removed in a separate PR; the pipeline ignores it.

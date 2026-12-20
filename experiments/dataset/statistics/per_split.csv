@@ -1,0 +1,4 @@
+split,images,share_pct,original,augmented_copies,leaf_groups,classes
+train,24473,70.01,18254,6219,15060,23
+val,5245,15.01,3887,1358,3187,23
+test,5236,14.98,3887,1349,3217,23

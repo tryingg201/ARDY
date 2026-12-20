@@ -120,7 +120,7 @@ def plantvillage_links(ds, workers):
     for rs in by_cls.values():
         h = np.array([r["dhash"] for r in rs], dtype=np.uint64)
         for i in range(len(rs) - 1):
-            for j in np.nonzero(np.bitwise_count(h[i] ^ h[i + 1:]) <= CAND_MAX_DHASH)[0]:
+            for j in np.nonzero(pp.popcount64(h[i] ^ h[i + 1:]) <= CAND_MAX_DHASH)[0]:
                 a, b = sorted((rs[i]["rel"], rs[i + 1 + j]["rel"]))
                 c = cand.setdefault((a, b), {"method": "dhash", "numgap": ""})
                 if c["method"] == "sequential":
@@ -157,7 +157,7 @@ def plantdoc_links(pd_dir, workers):
                 same_md5.add((rels[i], rels[j]))
     h = np.array([r["dhash"] for r in recs], dtype=np.uint64)
     for i in range(len(recs) - 1):
-        d = np.bitwise_count(h[i] ^ h[i + 1:])
+        d = pp.popcount64(h[i] ^ h[i + 1:])
         for j in np.nonzero(d <= PD_MAX_DHASH)[0]:
             pairs.append((recs[i]["rel"], recs[i + 1 + j]["rel"], int(d[j])))
     scores = score_pairs(pd_dir, [(a, b) for a, b, _ in pairs], workers)

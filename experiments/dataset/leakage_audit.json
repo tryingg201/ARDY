@@ -1,0 +1,57 @@
+{
+  "split_sizes": {
+    "train": 24473,
+    "val": 5245,
+    "test": 5236
+  },
+  "md5_mismatch_with_manifest": 0,
+  "md5_in_two_splits": 0,
+  "md5_duplicates_within_a_split": 0,
+  "dihedral_dhash_cross_split_pairs": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 2,
+    "4": 16
+  },
+  "residual": {
+    "sampled_test_original_images": 400,
+    "seed": 2026,
+    "training_photos_compared": 437516,
+    "min_inliers": 10,
+    "test_images_with_any_orb_match": 91,
+    "test_images_with_match_per_class": {
+      "Corn_(maize)___Common_rust_": 4,
+      "Pepper__bell___Bacterial_spot": 3,
+      "Tomato__Tomato_YellowLeaf__Curl_Virus": 25,
+      "Tomato_Bacterial_spot": 10,
+      "Tomato_Septoria_leaf_spot": 3,
+      "Potato___Late_blight": 1,
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 1,
+      "Tomato_Late_blight": 10,
+      "Tomato_healthy": 2,
+      "Corn_(maize)___Northern_Leaf_Blight": 3,
+      "Tomato__Tomato_mosaic_virus": 1,
+      "Tomato_Spider_mites_Two_spotted_spider_mite": 2,
+      "Potato___Early_blight": 1,
+      "Pepper__bell___healthy": 2,
+      "Corn_(maize)___healthy": 9,
+      "Apple___healthy": 9,
+      "Apple___Black_rot": 4,
+      "Apple___Apple_scab": 1
+    },
+    "max_inliers": 46
+  },
+  "plantdoc_eval_vs_plantvillage": {
+    "images": 1644,
+    "md5_identical": 0,
+    "dihedral_dhash_pairs": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 1,
+      "4": 2
+    }
+  },
+  "runtime_s": 597
+}

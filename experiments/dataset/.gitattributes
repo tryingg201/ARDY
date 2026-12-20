@@ -1,0 +1,6 @@
+# Keep LF line endings on every OS (Git for Windows defaults to CRLF on checkout), so the
+# SHA-256 values in SPLITS_LOCK.json and experiments/abcl's manifest hash match everywhere.
+*.csv  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.py   text eol=lf

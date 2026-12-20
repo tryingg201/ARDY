@@ -10,6 +10,10 @@ Reads only; never writes anything.
 import argparse, collections, csv, hashlib, json, sys
 from pathlib import Path
 
+LOCKED = ["class_mapping.json"] + [f"manifests/{n}.csv" for n in (
+    "train", "val", "test", "all", "val_original", "test_original", "plantdoc", "plantdoc_eval", "removed_files")]
+FROZEN_COMMIT = "24f9065ba0e4323fd3611ae6bee306bdcfee536a"  # pinned by experiments/abcl (cache_metadata.json)
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 FAILS = []
@@ -26,16 +30,42 @@ def load(name):
         return list(csv.DictReader(f))
 
 
+def sha256_lf(path):
+    """SHA-256 of the file with CRLF normalised to LF (same bytes as the git blob)."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def write_lock():
+    lock = {"frozen_commit": FROZEN_COMMIT, "frozen_on": "2026-12-20",
+            "rule": "Do not change these files without agreement of the whole team; see README 'Frozen split'.",
+            "num_classes": 23,
+            "classes": json.load(open(HERE / "class_mapping.json", encoding="utf-8"))["classes"],
+            "files": {f: {"sha256": sha256_lf(HERE / f),
+                          "rows": (sum(1 for _ in open(HERE / f, encoding="utf-8")) - 1) if f.endswith(".csv") else None}
+                      for f in LOCKED}}
+    json.dump(lock, open(HERE / "SPLITS_LOCK.json", "w", encoding="utf-8", newline="\n"), indent=2)
+    print("wrote SPLITS_LOCK.json")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset-dir", default=str(ROOT / "plant_doctor" / "Dataset"))
     ap.add_argument("--plantdoc-dir", default=None)
     ap.add_argument("--hash", action="store_true", help="recompute md5 of every image (slow, ~1 min)")
+    ap.add_argument("--write-lock", action="store_true", help="re-freeze: only after the team agreed to a change")
     a = ap.parse_args()
+    if a.write_lock:
+        return write_lock()
     ds = Path(a.dataset_dir)
     stats = json.load(open(HERE / "stats.json"))
     mapping = json.load(open(HERE / "class_mapping.json", encoding="utf-8"))
     classes = mapping["classes"]
+
+    print("== Frozen files (SPLITS_LOCK.json) ==")
+    lock = json.load(open(HERE / "SPLITS_LOCK.json", encoding="utf-8"))
+    for f, info in lock["files"].items():
+        check(sha256_lf(HERE / f) == info["sha256"], f"{f} unchanged since freeze (sha256 {info['sha256'][:12]})")
+    check(lock["classes"] == classes and len(classes) == lock["num_classes"], "class order and count match the lock")
 
     print("== PlantVillage manifests ==")
     allr = load("all.csv")

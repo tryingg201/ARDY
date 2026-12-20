@@ -182,11 +182,23 @@ def near_dup_cross_split(recs, max_dist=4):
         h = np.array([r["dhash"] for r in rs], dtype=np.uint64)
         sp = np.array([r["split"] for r in rs])
         for i in range(len(rs) - 1):
-            d = np.bitwise_count(h[i] ^ h[i + 1:])
+            d = popcount64(h[i] ^ h[i + 1:])
             for j in np.nonzero((d <= max_dist) & (sp[i + 1:] != sp[i]))[0]:
                 pairs.append((rs[i], rs[i + 1 + j], int(d[j])))
     hits = {t: sum(p[2] <= t for p in pairs) for t in range(max_dist + 1)}
     return hits, pairs
+
+
+_POP8 = np.array([bin(i).count("1") for i in range(256)], dtype=np.uint8)
+
+
+def popcount64(x):
+    """Bit count of a uint64 array. np.bitwise_count needs numpy >= 2.0; the byte table gives the
+    same numbers on numpy 1.x (e.g. environments pinned by TensorFlow)."""
+    x = np.asarray(x, dtype=np.uint64)
+    if hasattr(np, "bitwise_count"):
+        return np.bitwise_count(x)
+    return _POP8[np.ascontiguousarray(x).view(np.uint8)].reshape(x.shape + (8,)).sum(axis=-1, dtype=np.uint8)
 
 
 def write_csv(path, rows, cols):
