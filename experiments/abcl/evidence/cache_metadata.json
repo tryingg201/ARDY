@@ -1,0 +1,11 @@
+{
+  "dataset_commit": "24f9065ba0e4323fd3611ae6bee306bdcfee536a",
+  "manifest_sha256": "13544f088a37d4873965da0ad13844d35c37755772f0a64314be0c6f97992f6e",
+  "seed": 42,
+  "samples_per_class": 100,
+  "image_size": 256,
+  "quality_gate_threshold": 0.55,
+  "total": 2288,
+  "accepted": 1470,
+  "rejected": 818
+}

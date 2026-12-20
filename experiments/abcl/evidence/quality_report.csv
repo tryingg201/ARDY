@@ -1,0 +1,139 @@
+class,path,valid,reason,agreement
+Apple___Apple_scab,Apple___Apple_scab/745cfcfa-5b39-46ad-8c40-96086e71f6ee___FREC_Scab 3448.JPG,True,accepted,0.9304
+Apple___Apple_scab,Apple___Apple_scab/9e399a72-a81f-4a43-8542-ebc4e96ba346___FREC_Scab 2930.JPG,False,missing_mask,0.0
+Apple___Apple_scab,Apple___Apple_scab/c3cb1c6c-30f6-4fda-9887-eaeb7e071ca9___FREC_Scab 2913.JPG,True,accepted,0.7593
+Apple___Apple_scab,Apple___Apple_scab/c4a3c215-aa1e-4d1c-b545-1ab2b15812fe___FREC_Scab 2938.JPG,False,missing_mask,0.0
+Apple___Apple_scab,Apple___Apple_scab/e2746374-a734-4d96-9dc8-503fbd35effa___FREC_Scab 2979.JPG,False,missing_mask,0.0
+Apple___Apple_scab,Apple___Apple_scab/6fb62aa7-c3d4-457a-b95d-a8b3102cccd8___FREC_Scab 3005.JPG,False,low_agreement,0.1305
+Apple___Black_rot,Apple___Black_rot/f3f1e50a-4e84-4147-b10c-09283a2feddd___JR_FrgE.S 8713.JPG,True,accepted,0.8475
+Apple___Black_rot,Apple___Black_rot/3b1299be-2602-451f-9877-93edd8bf09a8___JR_FrgE.S 2801.JPG,True,accepted,0.9307
+Apple___Black_rot,Apple___Black_rot/f872ce63-a162-44bd-84ac-c7d89c485457___JR_FrgE.S 8701.JPG,True,accepted,0.9232
+Apple___Black_rot,Apple___Black_rot/a133da59-4ece-4efc-85a6-9376149371e4___JR_FrgE.S 2860.JPG,True,accepted,0.9166
+Apple___Black_rot,Apple___Black_rot/a59e57c9-a916-447d-95a0-959f1fb51447___JR_FrgE.S 8819.JPG,True,accepted,0.8029
+Apple___Black_rot,Apple___Black_rot/968bdbff-52bd-4cf6-a443-96d960b554ac___JR_FrgE.S 3094.JPG,True,accepted,0.9529
+Apple___Cedar_apple_rust,Apple___Cedar_apple_rust/bc863aa7-2cb6-44f1-b060-4cd78237d7a3___FREC_C.Rust 3566.JPG,False,low_agreement,0.0748
+Apple___Cedar_apple_rust,Apple___Cedar_apple_rust/fcf12448-e50c-45a6-a70c-ea8a60ebb6ac___FREC_C.Rust 0204.JPG,True,accepted,0.8723
+Apple___Cedar_apple_rust,Apple___Cedar_apple_rust/e0d2045f-215f-4aeb-be90-0859ce7c49cc___FREC_C.Rust 3613.JPG,False,missing_mask,0.0
+Apple___Cedar_apple_rust,Apple___Cedar_apple_rust/cf65a122-3455-40dc-8ba0-f6f71c4b0782___FREC_C.Rust 3673.JPG,True,accepted,0.6666
+Apple___Cedar_apple_rust,Apple___Cedar_apple_rust/6fe0e179-4491-4257-a1d3-9cff9e9e2d27___FREC_C.Rust 0225.JPG,False,missing_mask,0.0
+Apple___Cedar_apple_rust,Apple___Cedar_apple_rust/0321e067-d13b-47d0-b3a6-76ba6f357d02___FREC_C.Rust 3667.JPG,False,missing_mask,0.0
+Apple___healthy,Apple___healthy/ac9eef55-7ba7-4663-913a-6c68fc5b3376___RS_HL 5696.JPG,True,accepted,0.8705
+Apple___healthy,Apple___healthy/13c8382b-ca6c-45f5-a6d0-acd67fb28651___RS_HL 7284.JPG,True,accepted,0.9117
+Apple___healthy,Apple___healthy/1aa82164-61f2-4baf-b99d-41f18f6e98cc___RS_HL 8087.JPG,False,low_agreement,0.1817
+Apple___healthy,Apple___healthy/45c79d4a-ac12-4bf8-a4d6-f59898aa4570___RS_HL 6317.JPG,True,accepted,0.8145
+Apple___healthy,Apple___healthy/efcddd81-0718-4555-ac8f-f417cc6e6280___RS_HL 7912.JPG,True,accepted,0.8331
+Apple___healthy,Apple___healthy/16b2b778-a864-496e-b292-3e9b4029902b___RS_HL 6178.JPG,True,accepted,0.8981
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/7f69942f-70ce-456b-b8cb-1ce937ea6389___RS_GLSp 4418.JPG,False,missing_mask,0.0
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/01a02916-5d4c-4256-936b-6b1a9ee65b11___RS_GLSp 9276.JPG,False,missing_mask,0.0
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/ed2d6237-f67a-4a5b-bd44-f122388bcd80___RS_GLSp 4620 copy.jpg,False,missing_mask,0.0
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/be07b9de-4629-49c1-bde7-e4c9b79c55ef___RS_GLSp 4495.JPG,False,low_agreement,0.1084
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/8a3603cd-1ffa-42b5-a6d8-f9c957639a45___RS_GLSp 4677.JPG,False,missing_mask,0.0
+Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/bd1ec5bd-8220-4c11-b48f-3f90d35ba40e___RS_GLSp 9295.JPG,False,missing_mask,0.0
+Corn_(maize)___Common_rust_,Corn_(maize)___Common_rust_/RS_Rust 2154.JPG,False,low_agreement,0.1188
+Corn_(maize)___Common_rust_,Corn_(maize)___Common_rust_/RS_Rust 1951.JPG,False,missing_mask,0.0
+Corn_(maize)___Common_rust_,Corn_(maize)___Common_rust_/RS_Rust 2319.JPG,False,invalid_area,0.6018
+Corn_(maize)___Common_rust_,Corn_(maize)___Common_rust_/RS_Rust 2035.JPG,True,accepted,0.7878
+Corn_(maize)___Common_rust_,Corn_(maize)___Common_rust_/RS_Rust 2222.JPG,False,missing_mask,0.0
+Corn_(maize)___Common_rust_,Corn_(maize)___Common_rust_/RS_Rust 2235.JPG,True,accepted,0.946
+Corn_(maize)___Northern_Leaf_Blight,Corn_(maize)___Northern_Leaf_Blight/ed87978b-71f0-4ab8-b1d3-e7038c0dfa16___RS_NLB 3494.JPG,False,missing_mask,0.0
+Corn_(maize)___Northern_Leaf_Blight,Corn_(maize)___Northern_Leaf_Blight/5f0d808c-526d-44be-b7f5-f87cbb333168___RS_NLB 3943.JPG,False,missing_mask,0.0
+Corn_(maize)___Northern_Leaf_Blight,Corn_(maize)___Northern_Leaf_Blight/d62e34ed-d8ff-4678-9534-fbcadfb91703___RS_NLB 3726.JPG,False,low_agreement,0.201
+Corn_(maize)___Northern_Leaf_Blight,Corn_(maize)___Northern_Leaf_Blight/839ba99e-e297-43b4-9067-69b74ab61ab7___RS_NLB 4063.JPG,False,missing_mask,0.0
+Corn_(maize)___Northern_Leaf_Blight,Corn_(maize)___Northern_Leaf_Blight/b2f77b0d-b331-4fa6-81b1-fa5d56674a64___RS_NLB 4076.JPG,False,missing_mask,0.0
+Corn_(maize)___Northern_Leaf_Blight,Corn_(maize)___Northern_Leaf_Blight/143ff440-2efd-4bc9-8312-265363c0872f___RS_NLB 3625.JPG,False,missing_mask,0.0
+Corn_(maize)___healthy,Corn_(maize)___healthy/51261199-c0d9-43e1-a6cb-4275e6879b2e___R.S_HL 8089 copy.jpg,False,missing_mask,0.0
+Corn_(maize)___healthy,Corn_(maize)___healthy/10416d7b-f426-40c0-8661-72d359e51d15___R.S_HL 8328 copy 2.jpg,False,missing_mask,0.0
+Corn_(maize)___healthy,Corn_(maize)___healthy/ab90a3d7-ab29-4efe-a5f1-b9817b09d4e2___R.S_HL 5541 copy 2.jpg,False,missing_mask,0.0
+Corn_(maize)___healthy,Corn_(maize)___healthy/a30b3484-0f97-474a-92f5-5e6dc55885cd___R.S_HL 8000 copy.jpg,False,low_agreement,0.1373
+Corn_(maize)___healthy,Corn_(maize)___healthy/403c1b73-5eef-412c-9913-39909a5cedaf___R.S_HL 0636 copy 2.jpg,False,missing_mask,0.0
+Corn_(maize)___healthy,Corn_(maize)___healthy/3fdcf34b-cddd-4428-912b-251f982ec0da___R.S_HL 5542 copy 2.jpg,False,missing_mask,0.0
+Pepper__bell___Bacterial_spot,Pepper__bell___Bacterial_spot/d7b5cac3-8927-4de2-a1e5-cc44ccb15a32___NREC_B.Spot 1866.JPG,True,accepted,0.7933
+Pepper__bell___Bacterial_spot,Pepper__bell___Bacterial_spot/35ef7246-60e5-4bcc-bc1f-020eac1eacc2___JR_B.Spot 3298.JPG,True,accepted,0.8616
+Pepper__bell___Bacterial_spot,Pepper__bell___Bacterial_spot/836b4b9e-85d5-47bc-ad93-9ab31b07be3d___JR_B.Spot 3361.JPG,False,low_agreement,0.0156
+Pepper__bell___Bacterial_spot,Pepper__bell___Bacterial_spot/0a4c007d-41ab-4659-99cb-8a4ae4d07a55___NREC_B.Spot 1954.JPG,True,accepted,0.8027
+Pepper__bell___Bacterial_spot,Pepper__bell___Bacterial_spot/a3736622-1bd1-4e57-8aa0-2b8ed898c2a4___NREC_B.Spot 9095.JPG,True,accepted,0.8752
+Pepper__bell___Bacterial_spot,Pepper__bell___Bacterial_spot/a27ea599-79a4-4eea-80c8-f83734e2b68d___NREC_B.Spot 1963.JPG,True,accepted,0.8238
+Pepper__bell___healthy,Pepper__bell___healthy/cf20e2a9-f2d3-41de-8950-6fb1c8fc2875___JR_HL 8707.JPG,True,accepted,0.8258
+Pepper__bell___healthy,Pepper__bell___healthy/b5d4c12b-5c35-4ba7-83b3-77a74d355177___JR_HL 8661.JPG,True,accepted,0.6315
+Pepper__bell___healthy,Pepper__bell___healthy/1bb25702-cb7c-4ff1-9f08-41153553fd58___JR_HL 8364.JPG,True,accepted,0.9227
+Pepper__bell___healthy,Pepper__bell___healthy/a8d0f75a-6f10-44db-b6c4-72f19646167d___JR_HL 5892.JPG,True,accepted,0.853
+Pepper__bell___healthy,Pepper__bell___healthy/ecce81e3-9bcc-4bec-9adf-81e9f96cf953___JR_HL 8216.JPG,True,accepted,0.8885
+Pepper__bell___healthy,Pepper__bell___healthy/22066048-462c-4d8d-9b42-ef0cd0c632a9___JR_HL 8631.JPG,True,accepted,0.9184
+Potato___Early_blight,Potato___Early_blight/aa342b8f-88f5-4d9d-9740-4b1b4147c590___RS_Early.B 7939.JPG,False,missing_mask,0.0
+Potato___Early_blight,Potato___Early_blight/c8dedd98-c5d7-4ef4-b4f4-70d0bae0e178___RS_Early.B 7128.JPG,True,accepted,0.9251
+Potato___Early_blight,Potato___Early_blight/ed78ac4f-ce50-4de8-b508-ad07b9d99176___RS_Early.B 7313.JPG,True,accepted,0.9601
+Potato___Early_blight,Potato___Early_blight/c43a5fd7-c60c-4a04-9835-bd35b551ec44___RS_Early.B 6701.JPG,True,accepted,0.9435
+Potato___Early_blight,Potato___Early_blight/9d2f37ae-aa02-4b04-b0cb-9fe125cfdbe2___RS_Early.B 7691.JPG,True,accepted,0.9343
+Potato___Early_blight,Potato___Early_blight/d03ee4f8-b77d-4f0f-8d13-d0a019a37a66___RS_Early.B 6970.JPG,False,missing_mask,0.0
+Potato___Late_blight,Potato___Late_blight/66473aff-3438-4a8c-8c05-5fed8a4255ae___RS_LB 4473.JPG,False,low_agreement,0.5411
+Potato___Late_blight,Potato___Late_blight/a6b27bfe-0e60-4984-98ca-af4b2316dfff___RS_LB 3881.JPG,True,accepted,0.9001
+Potato___Late_blight,Potato___Late_blight/db973ce3-7198-4ae8-910a-bb1a3046e353___RS_LB 5152.JPG,True,accepted,0.9038
+Potato___Late_blight,Potato___Late_blight/bb19c5f3-2937-4c87-b964-d922088f4b19___RS_LB 4950.JPG,True,accepted,0.9046
+Potato___Late_blight,Potato___Late_blight/c89d5a2a-2c1e-496e-84b8-b7a844a97ac9___RS_LB 4920.JPG,True,accepted,0.8663
+Potato___Late_blight,Potato___Late_blight/cba4be0b-2554-4a9e-8dd0-94cbb2467388___RS_LB 3335.JPG,False,low_agreement,0.4602
+Potato___healthy,Potato___healthy/1106c3fc-92cb-41a6-a6c6-8f08b9b45108___RS_HL 1914.JPG,True,accepted,0.9053
+Potato___healthy,Potato___healthy/c85bacb0-e5e8-4127-a0b0-a7342f2cab5f___RS_HL 5406.JPG,True,accepted,0.8923
+Potato___healthy,Potato___healthy/56ae1281-5ee5-4f2a-8678-c2e4491878c6___RS_HL 1869.JPG,True,accepted,0.9174
+Potato___healthy,Potato___healthy/3a00204c-5e53-4e5d-95a6-f8819031744e___RS_HL 5420.JPG,True,accepted,0.8788
+Potato___healthy,Potato___healthy/170f1f57-0fd4-421f-9c82-3b1804be63ad___RS_HL 1771.JPG,True,accepted,0.9052
+Potato___healthy,Potato___healthy/b35b9f8b-daca-4d12-a5be-defe68d0acc5___RS_HL 1903.JPG,True,accepted,0.9263
+Tomato_Bacterial_spot,Tomato_Bacterial_spot/287e0f27-ed49-42b0-b4f2-a8a95ff21dad___GCREC_Bact.Sp 5839.JPG,True,accepted,0.8405
+Tomato_Bacterial_spot,Tomato_Bacterial_spot/f47f66f7-19c1-46d2-8dd1-24ad16f0b670___UF.GRC_BS_Lab Leaf 0225.JPG,True,accepted,0.8367
+Tomato_Bacterial_spot,Tomato_Bacterial_spot/a8a3dd0c-7729-46bb-87f9-23c2345e955a___GCREC_Bact.Sp 5703.JPG,True,accepted,0.8512
+Tomato_Bacterial_spot,Tomato_Bacterial_spot/bac8ed42-ef06-44b8-b8da-9947438c63df___GCREC_Bact.Sp 6094.JPG,True,accepted,0.9198
+Tomato_Bacterial_spot,Tomato_Bacterial_spot/3753bf15-16bd-4bbf-a9f8-55382f0f6ee5___GCREC_Bact.Sp 5685.JPG,True,accepted,0.8827
+Tomato_Bacterial_spot,Tomato_Bacterial_spot/c0f90bbb-d9ac-4ed6-9e3c-296c17ce42a2___GCREC_Bact.Sp 3808.JPG,False,low_agreement,0.4107
+Tomato_Early_blight,Tomato_Early_blight/5390d8c0-5781-47cf-8d0a-482e000a01f3___RS_Erly.B 7400.JPG,False,missing_mask,0.0
+Tomato_Early_blight,Tomato_Early_blight/29f5538a-fda9-4040-81c2-02269a45ad68___RS_Erly.B 7670.JPG,True,accepted,0.8163
+Tomato_Early_blight,Tomato_Early_blight/ee7a6de8-1aca-4a55-8c12-69be6277c1c1___RS_Erly.B 9591.JPG,True,accepted,0.9102
+Tomato_Early_blight,Tomato_Early_blight/ab1f0275-f2db-4dcf-befb-8921c6101b80___RS_Erly.B 7596.JPG,True,accepted,0.8166
+Tomato_Early_blight,Tomato_Early_blight/afc527c5-c9b2-478b-8df0-ff66767191df___RS_Erly.B 7473.JPG,True,accepted,0.9382
+Tomato_Early_blight,Tomato_Early_blight/d1668361-aac6-41e3-b729-c5e5092326c1___RS_Erly.B 7562.JPG,True,accepted,0.8345
+Tomato_Late_blight,Tomato_Late_blight/3de67462-9ae4-455d-8d0d-a625c92c7120___RS_Late.B 5148.JPG,True,accepted,0.573
+Tomato_Late_blight,Tomato_Late_blight/9f79bf03-7797-491c-98c8-e7fd2c49f435___RS_Late.B 5520.JPG,False,low_agreement,0.4445
+Tomato_Late_blight,Tomato_Late_blight/6d010698-482e-4445-afd2-dc8dca53ed19___RS_Late.B 5493.JPG,True,accepted,0.5786
+Tomato_Late_blight,Tomato_Late_blight/c7249538-0d8d-4d6e-807f-eb693e3586ff___RS_Late.B 6032.JPG,False,low_agreement,0.0399
+Tomato_Late_blight,Tomato_Late_blight/4ef693d7-c1e2-4dbc-896d-874b5eb15d13___GHLB2 Leaf 8877.JPG,True,accepted,0.7997
+Tomato_Late_blight,Tomato_Late_blight/9bf7479a-5809-48ad-90f7-f4dd4cb9a82b___RS_Late.B 6902.JPG,True,accepted,0.8394
+Tomato_Leaf_Mold,Tomato_Leaf_Mold/c66db186-88ba-48d5-aa14-41eaa4d172bd___Crnl_L.Mold 9079.JPG,False,missing_mask,0.0
+Tomato_Leaf_Mold,Tomato_Leaf_Mold/bee64636-a53b-4ecd-9f4f-d71d61148f55___Crnl_L.Mold 8980.JPG,True,accepted,0.7557
+Tomato_Leaf_Mold,Tomato_Leaf_Mold/a36014db-d82c-4b96-8de0-87d9b32bcfd0___Crnl_L.Mold 6634.JPG,True,accepted,0.773
+Tomato_Leaf_Mold,Tomato_Leaf_Mold/ae1a8d9f-85a8-4d62-9700-b31bf1dd7a78___Crnl_L.Mold 8659.JPG,True,accepted,0.6909
+Tomato_Leaf_Mold,Tomato_Leaf_Mold/56f9744f-d517-49f5-9c76-0870da25c035___Crnl_L.Mold 6891.JPG,True,accepted,0.771
+Tomato_Leaf_Mold,Tomato_Leaf_Mold/7e92a777-46fc-46d0-a169-e4d125c5b33e___Crnl_L.Mold 7017.JPG,True,accepted,0.7584
+Tomato_Septoria_leaf_spot,Tomato_Septoria_leaf_spot/f1a943c2-373d-43e1-97c4-19458d938bdc___Matt.S_CG 6732.JPG,True,accepted,0.9301
+Tomato_Septoria_leaf_spot,Tomato_Septoria_leaf_spot/4463e85e-f583-41ae-8261-8cc9b5ac3850___Matt.S_CG 7560.JPG,True,accepted,0.8701
+Tomato_Septoria_leaf_spot,Tomato_Septoria_leaf_spot/02ab6821-757a-401b-ac04-919fdceee1f0___Matt.S_CG 1653.JPG,True,accepted,0.8091
+Tomato_Septoria_leaf_spot,Tomato_Septoria_leaf_spot/09332ad5-89d0-4ce9-84de-6bca4f10bf16___Keller.St_CG 1953.JPG,True,accepted,0.9048
+Tomato_Septoria_leaf_spot,Tomato_Septoria_leaf_spot/25c45a05-4f45-42ad-b18a-b7f694023a31___Matt.S_CG 0824.JPG,True,accepted,0.8512
+Tomato_Septoria_leaf_spot,Tomato_Septoria_leaf_spot/b12f3967-aa7e-4c0a-bb81-9b96a3e6587d___Matt.S_CG 1249.JPG,True,accepted,0.8618
+Tomato_Spider_mites_Two_spotted_spider_mite,Tomato_Spider_mites_Two_spotted_spider_mite/d2414051-ad35-4413-8305-9285c5acdc79___Com.G_SpM_FL 9524.JPG,True,accepted,0.9043
+Tomato_Spider_mites_Two_spotted_spider_mite,Tomato_Spider_mites_Two_spotted_spider_mite/eac6b680-4e8b-48bf-b85b-c2296d7c1853___Com.G_SpM_FL 9565.JPG,True,accepted,0.8609
+Tomato_Spider_mites_Two_spotted_spider_mite,Tomato_Spider_mites_Two_spotted_spider_mite/df453659-9691-44cb-9808-6a554ad92e10___Com.G_SpM_FL 1533.JPG,False,missing_mask,0.0
+Tomato_Spider_mites_Two_spotted_spider_mite,Tomato_Spider_mites_Two_spotted_spider_mite/a72e3d6b-3c1b-4e2f-83b3-26eef0e1c3f3___Com.G_SpM_FL 1311.JPG,False,missing_mask,0.0
+Tomato_Spider_mites_Two_spotted_spider_mite,Tomato_Spider_mites_Two_spotted_spider_mite/5ba81aa5-31af-4494-8805-ab9d38716626___Com.G_SpM_FL 1309.JPG,True,accepted,0.7694
+Tomato_Spider_mites_Two_spotted_spider_mite,Tomato_Spider_mites_Two_spotted_spider_mite/7aa0221d-b673-413d-a089-05fe33d9d78a___Com.G_SpM_FL 8714.JPG,True,accepted,0.7646
+Tomato__Target_Spot,Tomato__Target_Spot/bbb591c0-02ad-4a17-a1b5-6736ca9f9e1c___Com.G_TgS_FL 8372.JPG,True,accepted,0.862
+Tomato__Target_Spot,Tomato__Target_Spot/83bd6f9a-d5d3-4f7a-a370-089aada223b4___Com.G_TgS_FL 0771.JPG,True,accepted,0.9403
+Tomato__Target_Spot,Tomato__Target_Spot/7f046d39-6da1-4c04-a3e9-561421a49a11___Com.G_TgS_FL 1023.JPG,True,accepted,0.8045
+Tomato__Target_Spot,Tomato__Target_Spot/8b704194-2383-4bab-8a5b-9429ffc01b85___Com.G_TgS_FL 0930.JPG,True,accepted,0.8581
+Tomato__Target_Spot,Tomato__Target_Spot/cf9bf5c6-41b2-4802-87ac-84850e57d51a___Com.G_TgS_FL 9948.JPG,True,accepted,0.8384
+Tomato__Target_Spot,Tomato__Target_Spot/dd88e777-1427-4282-bd31-46c701b2ec68___Com.G_TgS_FL 9745.JPG,True,accepted,0.8926
+Tomato__Tomato_YellowLeaf__Curl_Virus,Tomato__Tomato_YellowLeaf__Curl_Virus/6ac9ef5c-f079-4260-b71c-ae0e3ddc31f5___YLCV_NREC 2015.JPG,True,accepted,0.7275
+Tomato__Tomato_YellowLeaf__Curl_Virus,Tomato__Tomato_YellowLeaf__Curl_Virus/59f8f709-0749-4c0c-b739-2b94bcf650d4___YLCV_GCREC 2749.JPG,True,accepted,0.71
+Tomato__Tomato_YellowLeaf__Curl_Virus,Tomato__Tomato_YellowLeaf__Curl_Virus/79a7c962-7360-413b-bbfd-099bf13e147e___YLCV_NREC 2256.JPG,True,accepted,0.6335
+Tomato__Tomato_YellowLeaf__Curl_Virus,Tomato__Tomato_YellowLeaf__Curl_Virus/926c6c73-6a8a-4410-9b25-c2649ca1eb53___YLCV_NREC 2132.JPG,True,accepted,0.7458
+Tomato__Tomato_YellowLeaf__Curl_Virus,Tomato__Tomato_YellowLeaf__Curl_Virus/06806ed4-adf5-4de2-9d93-6123645c566a___YLCV_GCREC 1898.JPG,True,accepted,0.7786
+Tomato__Tomato_YellowLeaf__Curl_Virus,Tomato__Tomato_YellowLeaf__Curl_Virus/369ced5b-20e4-4c91-b54e-cff2c3056be6___YLCV_NREC 2739.JPG,True,accepted,0.6885
+Tomato__Tomato_mosaic_virus,Tomato__Tomato_mosaic_virus/67ccd0d2-9b55-48a7-b093-a616d9c57845___PSU_CG 2307.JPG,True,accepted,0.9096
+Tomato__Tomato_mosaic_virus,Tomato__Tomato_mosaic_virus/b9c75527-d6ee-4c24-b293-9618b378157c___PSU_CG 2130.JPG,True,accepted,0.9035
+Tomato__Tomato_mosaic_virus,Tomato__Tomato_mosaic_virus/176ff795-1f59-4248-8374-bf5a88187934___PSU_CG 2160.JPG,True,accepted,0.8763
+Tomato__Tomato_mosaic_virus,Tomato__Tomato_mosaic_virus/b1d9c785-6ef9-4e5b-bb01-f63fb1fce2d2___PSU_CG 2305.JPG,True,accepted,0.9317
+Tomato__Tomato_mosaic_virus,Tomato__Tomato_mosaic_virus/dcb74f2b-c523-4147-b9ce-690800411273___PSU_CG 2154.JPG,False,missing_mask,0.0
+Tomato__Tomato_mosaic_virus,Tomato__Tomato_mosaic_virus/4a76c13f-3e28-4849-81ef-4cdd6cdcccf4___PSU_CG 2171.JPG,True,accepted,0.8526
+Tomato_healthy,Tomato_healthy/717a4bbc-52b1-42c1-a718-ca94744ff52d___RS_HL 9726.JPG,False,missing_mask,0.0
+Tomato_healthy,Tomato_healthy/2d66100e-9a61-412b-95da-2b852de7a447___RS_HL 9950.JPG,True,accepted,0.9486
+Tomato_healthy,Tomato_healthy/6c93e40c-bd94-4583-8651-2b9d7215a392___RS_HL 0054.JPG,True,accepted,0.7644
+Tomato_healthy,Tomato_healthy/e53267d6-9a69-4e42-9ddc-8481a337b3e0___RS_HL 0073.JPG,False,missing_mask,0.0
+Tomato_healthy,Tomato_healthy/c30a18fe-8a24-4f0e-9c33-ed8632eead8e___RS_HL 9965.JPG,True,accepted,0.9428
+Tomato_healthy,Tomato_healthy/7a51866d-a48a-4443-8243-b7de56104946___RS_HL 0311.JPG,True,accepted,0.7729
