@@ -1,0 +1,90 @@
+{
+  "_source": "PlantDoc folder names verified against https://github.com/pratikkayal/PlantDoc-Dataset (train/ and test/). PlantVillage names are the 23 folders in plant_doctor/Dataset and the order in plant_doctor/treatments.json. Identical to experiments/dataset/class_mapping.json for these 18 classes.",
+  "_notes": [
+    "Keys are internal (PlantVillage) class names exactly as the model outputs them; values are PlantDoc folder names.",
+    "'assumed_healthy' entries map a PlantVillage healthy class to a generic PlantDoc '<crop> leaf' folder. PlantDoc does not guarantee those leaves are disease-free, so results are reported with and without them.",
+    "Tomato two spotted spider mites leaf has only 2 PlantDoc images (train only), so it is excluded from the primary set and only listed for completeness.",
+    "PlantVillage classes with no PlantDoc counterpart: Apple___Black_rot, Corn_(maize)___healthy, Potato___healthy, Tomato__Target_Spot.",
+    "PlantDoc is never used for training, so the external set is ALL PlantDoc images (train + test) of the shared classes; experiments/dataset/manifests/plantdoc_eval.csv already removes duplicates."
+  ],
+  "shared_classes": {
+    "Apple___Apple_scab": {
+      "plantdoc": "Apple Scab Leaf",
+      "type": "disease"
+    },
+    "Apple___Cedar_apple_rust": {
+      "plantdoc": "Apple rust leaf",
+      "type": "disease"
+    },
+    "Apple___healthy": {
+      "plantdoc": "Apple leaf",
+      "type": "assumed_healthy"
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "plantdoc": "Corn Gray leaf spot",
+      "type": "disease"
+    },
+    "Corn_(maize)___Common_rust_": {
+      "plantdoc": "Corn rust leaf",
+      "type": "disease"
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "plantdoc": "Corn leaf blight",
+      "type": "disease"
+    },
+    "Pepper__bell___Bacterial_spot": {
+      "plantdoc": "Bell_pepper leaf spot",
+      "type": "disease"
+    },
+    "Pepper__bell___healthy": {
+      "plantdoc": "Bell_pepper leaf",
+      "type": "assumed_healthy"
+    },
+    "Potato___Early_blight": {
+      "plantdoc": "Potato leaf early blight",
+      "type": "disease"
+    },
+    "Potato___Late_blight": {
+      "plantdoc": "Potato leaf late blight",
+      "type": "disease"
+    },
+    "Tomato_Bacterial_spot": {
+      "plantdoc": "Tomato leaf bacterial spot",
+      "type": "disease"
+    },
+    "Tomato_Early_blight": {
+      "plantdoc": "Tomato Early blight leaf",
+      "type": "disease"
+    },
+    "Tomato_Late_blight": {
+      "plantdoc": "Tomato leaf late blight",
+      "type": "disease"
+    },
+    "Tomato_Leaf_Mold": {
+      "plantdoc": "Tomato mold leaf",
+      "type": "disease"
+    },
+    "Tomato_Septoria_leaf_spot": {
+      "plantdoc": "Tomato Septoria leaf spot",
+      "type": "disease"
+    },
+    "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+      "plantdoc": "Tomato leaf yellow virus",
+      "type": "disease"
+    },
+    "Tomato__Tomato_mosaic_virus": {
+      "plantdoc": "Tomato leaf mosaic virus",
+      "type": "disease"
+    },
+    "Tomato_healthy": {
+      "plantdoc": "Tomato leaf",
+      "type": "assumed_healthy"
+    }
+  },
+  "excluded_low_support": {
+    "Tomato_Spider_mites_Two_spotted_spider_mite": {
+      "plantdoc": "Tomato two spotted spider mites leaf",
+      "reason": "only 2 images in PlantDoc"
+    }
+  }
+}

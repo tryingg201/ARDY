@@ -1,0 +1,1 @@
+run_id,date,owner,git_commit,split_file,backbone,training,lambda,gamma,seed,checkpoint_path,checkpoint_sha256,preprocessing,val_macro_f1,test_macro_f1,plantdoc_macro_f1_full,bg_flip_rate,status,notes
