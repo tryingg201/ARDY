@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ec">
+  <title>ARDY — Plant Doctor</title>
+  <script>
+    try {
+      const saved = localStorage.getItem("ardy-theme");
+      document.documentElement.dataset.theme = saved === "dark" || saved === "light"
+        ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    } catch { document.documentElement.dataset.theme = "light"; }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#doctor">ardy<span>.</span></a>
+  <nav aria-label="Main navigation">
+    <a class="active" href="#doctor">Plant Doctor</a><a href="#how">How it works</a><a href="#crops">Crops</a><a href="#research">Research</a>
+  </nav>
+  <div class="header-actions">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark</span></button>
+    <a class="pill header-cta" href="#upload">Upload a leaf <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="doctor">
+  <section class="hero" aria-label="Plant disease analysis">
+    <div class="visual" id="visual">
+      <div class="photo"></div><div class="leaf-scene" aria-hidden="true"><div class="wind-leaf"><img src="assets/wind-leaf.webp" alt="" draggable="false"></div></div><div class="sunlight"></div>
+      <div class="target" aria-hidden="true"><i></i><i></i><i></i><i></i>
+        <div class="marker marker-one"><b></b><span></span></div>
+        <div class="marker marker-two"><b></b><span></span></div>
+      </div>
+      <div class="photo-caption"><span class="live-dot"></span> Leaf in focus <small>Botanical imaging</small></div>
+    </div>
+    <div class="content">
+      <div class="eyebrow"><span></span> ARDY / PLANT HEALTH</div>
+      <h1>Plant<br><em>Doctor.</em></h1>
+      <p class="intro">A closer look at your crops. Upload a leaf to identify potential signs of disease.</p>
+      <div class="panel" id="upload">
+        <div class="panel-top"><h2>Disease analysis</h2><span id="status" class="status" role="status">Checking API…</span></div>
+        <input type="file" id="file" accept="image/jpeg,image/png" hidden>
+        <button type="button" class="drop" id="drop" aria-label="Choose a leaf photo">
+          <span class="drop-symbol" aria-hidden="true">↥</span>
+          <strong>Choose a leaf image</strong><small>JPG or PNG · up to 5 MB</small>
+        </button>
+        <div class="preview" id="preview" hidden><img id="image" alt="Selected leaf"><div id="scan" class="scan" hidden></div><button class="clear" id="clear" type="button" aria-label="Remove selected image">×</button></div>
+        <div id="filelabel" class="filename" hidden></div>
+        <button type="button" class="pill primary" id="analyze">Upload a leaf <span aria-hidden="true">↗</span></button>
+        <p id="message" class="message" role="status">Or drag and drop a leaf photo here.</p>
+        <div id="result" class="result" hidden>
+          <div class="result-head"><small>MODEL PREDICTION</small><span id="backbone"></span></div>
+          <h3 id="disease"></h3>
+          <div class="confidence"><span>Model confidence</span><strong id="confidence"></strong></div><progress id="bar" max="100" value="0"></progress>
+          <div class="recommendation"><h4>Recommended next steps</h4><div id="treatment"></div></div>
+        </div>
+      </div>
+      <p class="disclaimer">Model predictions are estimates, not a confirmed diagnosis. Consult an agricultural expert.</p>
+    </div>
+  </section>
+  <section class="below" id="how">
+    <div><div class="eyebrow">THE PROCESS</div><h2>From leaf to insight.</h2></div>
+    <div class="steps"><article><span>01</span><h3>Photograph</h3><p>Take a clear photo of one leaf, including visible symptoms.</p></article><article><span>02</span><h3>Analyze</h3><p>The trained classifier estimates the most likely class.</p></article><article><span>03</span><h3>Review</h3><p>Read the prediction and seek expert confirmation when needed.</p></article></div>
+  </section>
+  <section class="below crops" id="crops"><div><div class="eyebrow">SUPPORTED CROPS</div><h2>Five crops. 23 classes.</h2></div><div class="crop-list"><span>Apple</span><span>Corn</span><span>Bell pepper</span><span>Potato</span><span>Tomato</span></div></section>
+  <section class="below research" id="research"><div><div class="eyebrow">OUR RESEARCH</div><h2>Focus on the leaf,<br>not the background.</h2></div><div><p>Adaptive Background Consistency Learning (ABCL) is our proposed training method for lightweight crop disease classifiers. It aims to make predictions more consistent across changes in the image background.</p><p>Experimental results will be reported after controlled training and evaluation.</p></div></section>
+</main>
+<footer><a class="brand" href="#doctor">ardy<span>.</span></a><span>Plant Doctor · Deep Learning project</span><a href="#doctor">Back to top ↑</a></footer>
+</body>
+</html>
