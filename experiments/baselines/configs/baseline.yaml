@@ -1,0 +1,34 @@
+experiment:
+  name: baseline_comparison
+  num_classes: 23
+  seeds: [0, 1, 2]
+
+training:
+  batch_size: 32
+  max_epochs: 20
+  stage1_epochs: 5
+  stage2_max_epochs: 15
+  early_stopping_patience: 5
+  unfreeze_last_fraction: 0.25
+
+optimizer:
+  name: AdamW
+  weight_decay: 0.0001
+  stage1_classifier_lr: 0.001
+  stage2_backbone_lr: 0.0001
+  stage2_classifier_lr: 0.0003
+
+scheduler:
+  name: cosine
+
+augmentation:
+  horizontal_flip: 0.5
+  rotation_degrees: 15
+  mild_brightness_contrast: true
+
+data:
+  image_size: 224
+  interpolation: bilinear
+  train_manifest: /content/ardy_manifests/train.csv
+  validation_manifest: /content/ardy_manifests/val_original.csv
+  class_mapping: /content/ardy_manifests/class_mapping.json
