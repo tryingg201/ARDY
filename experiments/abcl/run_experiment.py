@@ -1,5 +1,7 @@
 
 import argparse
+import hashlib
+from pathlib import Path
 import csv
 import json
 import random
@@ -124,8 +126,11 @@ class EvaluationDataset(Dataset):
     def __init__(
         self,
         commit,
-        split="val_original"
+        split="val_original",
+        backbone="efficientnet_b0"
     ):
+
+        self.backbone = backbone
 
         if split not in (
             "val_original",
@@ -166,7 +171,7 @@ class EvaluationDataset(Dataset):
         row = self.rows[index]
 
         image = read_image(
-            DATASET / row["path"]
+            DATASET / row["path"], self.backbone
         )
 
         return image, int(row["class_idx"])
@@ -283,12 +288,15 @@ def main():
             "augmentation",
             "fixed",
             "adaptive",
-            "matched_fixed"
+            "matched_fixed",
+            "permuted"
         ],
         default="adaptive"
     )
 
     parser.add_argument("--checkpoint")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--weight-decay", type=float, default=0.0001)
 
     parser.add_argument(
         "--epochs",
@@ -348,13 +356,14 @@ def main():
 
     print("Device:", device)
 
-    train_dataset = PairedDataset()
+    train_dataset = PairedDataset(backbone=args.backbone)
 
     commit = train_dataset.metadata["dataset_commit"]
 
     val_dataset = EvaluationDataset(
         commit,
-        split="val_original"
+        split="val_original",
+        backbone=args.backbone
     )
 
     if args.smoke:
@@ -411,7 +420,8 @@ def main():
 
     if args.mode in (
         "adaptive",
-        "matched_fixed"
+        "matched_fixed",
+        "permuted"
     ):
 
         if args.smoke:
@@ -450,10 +460,55 @@ def main():
                     / counts.sum()
                 ).item()
 
+    original_sens = sens.clone()
+    permutation = torch.arange(NUM_CLASSES)
+
+    if args.mode == "permuted":
+        eligible = torch.where(~insufficient)[0]
+
+        if args.smoke:
+            eligible = torch.arange(NUM_CLASSES)
+
+        if len(eligible) < 2:
+            raise RuntimeError("Not enough eligible classes")
+
+        generator = torch.Generator().manual_seed(args.seed + 1000)
+        order = eligible[torch.randperm(len(eligible), generator=generator)]
+        permutation[order] = order.roll(1)
+        sens = sens[permutation]
+
+        if torch.equal(sens, original_sens):
+            raise RuntimeError("Permutation did not change sensitivity")
+
+        if not args.smoke:
+            original_mass = (original_sens * counts).sum()
+            permuted_mass = (sens * counts).sum()
+
+            if permuted_mass.item() <= 0:
+                raise RuntimeError("Invalid permuted sensitivity mass")
+
+            scale = original_mass / permuted_mass
+
+            sens = sens * scale
+
+            original_weights = 1.0 + args.alpha * original_sens
+            permuted_weights = 1.0 + args.alpha * sens
+
+            assert torch.allclose(
+                (original_weights * counts).sum(),
+                (permuted_weights * counts).sum(),
+                rtol=1e-6,
+                atol=1e-6
+            )
+
+            assert (sens[insufficient] == 0).all()
+
+            lambda_value = args.lambda_0
+
     criterion_mode = (
         "fixed"
         if args.mode == "matched_fixed"
-        else args.mode
+        else "adaptive" if args.mode == "permuted" else args.mode
     )
 
     criterion = ABCLLoss(
@@ -462,11 +517,39 @@ def main():
         alpha=args.alpha
     ).to(device)
 
-    criterion.set_sensitivity(sens)
+    criterion.set_sensitivity(
+        sens,
+        allow_scaled=(args.mode == "permuted")
+    )
+
+    if args.mode == "permuted" and not args.smoke:
+        effective = criterion.class_weights().detach().cpu()
+
+        target = args.lambda_0 * (
+            1.0 + args.alpha * original_sens
+        )
+
+        assert torch.allclose(
+            (effective * counts).sum(),
+            (target * counts).sum(),
+            rtol=1e-6,
+            atol=1e-6
+        ), "Effective weight matching failed"
+
+        assert torch.allclose(
+            effective[insufficient],
+            torch.full_like(
+                effective[insufficient],
+                args.lambda_0
+            )
+        ), "Insufficient class fallback changed"
+
+        print("PASS: Effective permuted weight matching")
 
     optimizer = torch.optim.AdamW(
         model.parameters(),
-        lr=args.lr
+        lr=args.lr,
+        weight_decay=args.weight_decay
     )
 
     set_seed(args.seed)
@@ -514,11 +597,8 @@ def main():
     )
 
     output = (
-        ROOT
-        / "runs"
-        / "abcl"
-        / "experiments"
-        / f"{args.backbone}_{args.mode}_{timestamp}"
+        (args.output_dir or ROOT / "runs" / "abcl" / "experiments")
+        / f"{args.backbone}_{args.mode}_seed{args.seed}_{timestamp}"
     )
 
     output.mkdir(
@@ -527,6 +607,15 @@ def main():
     )
 
     config = vars(args).copy()
+    config["output_dir"] = str(output.parent)
+    config["checkpoint_sha256"] = hashlib.sha256(
+        Path(args.checkpoint).read_bytes()
+    ).hexdigest()
+    config["original_sensitivity"] = original_sens.tolist()
+    config["permutation"] = permutation.tolist()
+    config["effective_class_weights"] = (
+        criterion.class_weights().detach().cpu().tolist()
+    )
 
     config.update({
         "dataset_commit": commit,

@@ -71,7 +71,12 @@ def load_manifest(commit, filename):
 
 class FinalDataset(Dataset):
 
-    def __init__(self, rows, image_root, label_key):
+    def __init__(
+        self, rows, image_root, label_key,
+        backbone="efficientnet_b0"
+    ):
+
+        self.backbone = backbone
 
         self.rows = rows
         self.image_root = image_root
@@ -86,7 +91,7 @@ class FinalDataset(Dataset):
         row = self.rows[index]
 
         image = read_image(
-            self.image_root / row["path"]
+            self.image_root / row["path"], self.backbone
         )
 
         label = int(
@@ -416,7 +421,8 @@ def main():
             FinalDataset(
                 plantvillage,
                 DATASET,
-                "class_idx"
+                "class_idx",
+                backbone=config["backbone"]
             ),
 
             False
@@ -428,7 +434,8 @@ def main():
             FinalDataset(
                 plantdoc,
                 Path(args.plantdoc_dir),
-                "mapped_class_idx"
+                "mapped_class_idx",
+                backbone=config["backbone"]
             ),
 
             True

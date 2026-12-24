@@ -166,7 +166,7 @@ class ABCLLoss(nn.Module):
             torch.zeros(num_classes)
         )
 
-    def set_sensitivity(self, values):
+    def set_sensitivity(self, values, allow_scaled=False):
 
         values = torch.as_tensor(
             values,
@@ -186,9 +186,15 @@ class ABCLLoss(nn.Module):
                 "Sensitivity contains invalid values"
             )
 
-        self.sensitivity.copy_(
-            values.clamp(0.0, 1.0)
-        )
+        if allow_scaled:
+            if (values < 0).any():
+                raise ValueError("Negative scaled sensitivity")
+
+            self.sensitivity.copy_(values)
+        else:
+            self.sensitivity.copy_(
+                values.clamp(0.0, 1.0)
+            )
 
     def class_weights(self):
 

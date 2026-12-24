@@ -30,44 +30,34 @@ MIN_PAIRS = 10
 # ======================================
 
 preprocess = transforms.Compose([
-    transforms.Resize((224, 224)),
-    transforms.ToTensor(),
-    transforms.Normalize(
-        mean=[0.485, 0.456, 0.406],
-        std=[0.229, 0.224, 0.225]
-    )
+    transforms.Resize(
+        (224, 224),
+        interpolation=transforms.InterpolationMode.BILINEAR
+    ),
+    transforms.ToTensor()
 ])
 
+imagenet_normalize = transforms.Normalize(
+    mean=(0.485, 0.456, 0.406),
+    std=(0.229, 0.224, 0.225)
+)
 
-def read_image(path):
+
+def read_image(path, backbone="efficientnet_b0"):
+
+    if backbone not in ("efficientnet_b0", "mobilenet_v2"):
+        raise ValueError(f"Unsupported backbone: {backbone}")
 
     if not path.is_file():
         raise FileNotFoundError(path)
 
-    image = cv2.imdecode(
-        np.fromfile(path, dtype=np.uint8),
-        cv2.IMREAD_COLOR
-    )
+    with Image.open(path) as img:
+        image = preprocess(img.convert("RGB"))
 
-    if image is None:
+    if backbone == "mobilenet_v2":
+        return image * 2.0 - 1.0
 
-        raise ValueError(
-            f"Cannot read image: {path}"
-        )
-
-    image = cv2.resize(
-        image,
-        (256, 256)
-    )
-
-    image = cv2.cvtColor(
-        image,
-        cv2.COLOR_BGR2RGB
-    )
-
-    return preprocess(
-        Image.fromarray(image)
-    )
+    return imagenet_normalize(image)
 
 
 # ======================================
@@ -76,7 +66,9 @@ def read_image(path):
 
 class PairedDataset(Dataset):
 
-    def __init__(self):
+    def __init__(self, backbone="efficientnet_b0"):
+
+        self.backbone = backbone
 
         with open(
             CACHE / "metadata.json",
@@ -176,7 +168,7 @@ class PairedDataset(Dataset):
         row = self.rows[index]
 
         original = read_image(
-            DATASET / row["path"]
+            DATASET / row["path"], self.backbone
         )
 
         valid = row["valid"] == "True"
@@ -184,7 +176,7 @@ class PairedDataset(Dataset):
         if valid:
 
             modified = read_image(
-                CACHE / row["modified_path"]
+                CACHE / row["modified_path"], self.backbone
             )
 
         else:
