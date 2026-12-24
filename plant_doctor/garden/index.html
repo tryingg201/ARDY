@@ -14,12 +14,14 @@
   </script>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
+<script src="research.js" defer></script>
+<script src="challenge.js" defer></script>
 </head>
 <body>
 <header class="header">
   <a class="brand" href="#doctor">ardy<span>.</span></a>
   <nav aria-label="Main navigation">
-    <a class="active" href="#doctor">Plant Doctor</a><a href="#how">How it works</a><a href="#crops">Crops</a><a href="#research">Research</a>
+    <a class="active" href="#doctor">Plant Doctor</a><a href="#how">How it works</a><a href="#crops">Crops</a><a href="#research">Research</a><a href="#background-challenge">Background Challenge</a>
   </nav>
   <div class="header-actions">
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="theme-icon" aria-hidden="true">☾</span><span id="theme-label">Dark</span></button>
@@ -42,7 +44,17 @@
       <p class="intro">A closer look at your crops. Upload a leaf to identify potential signs of disease.</p>
       <div class="panel" id="upload">
         <div class="panel-top"><h2>Disease analysis</h2><span id="status" class="status" role="status">Checking API…</span></div>
-        <input type="file" id="file" accept="image/jpeg,image/png" hidden>
+
+<div class="model-picker">
+    <label for="model-select">Analysis model</label>
+    <select id="model-select">
+        <option value="abcl_adaptive">ABCL Adaptive - Our research</option>
+        <option value="efficientnet_b0">EfficientNetB0</option>
+        <option value="mobilenet_v2">MobileNetV2</option>
+        <option value="compare">Compare all three models</option>
+    </select>
+</div>
+<input type="file" id="file" accept="image/jpeg,image/png" hidden>
         <button type="button" class="drop" id="drop" aria-label="Choose a leaf photo">
           <span class="drop-symbol" aria-hidden="true">↥</span>
           <strong>Choose a leaf image</strong><small>JPG or PNG · up to 5 MB</small>
@@ -58,7 +70,17 @@
           <div class="recommendation"><h4>Recommended next steps</h4><div id="treatment"></div></div>
         </div>
       </div>
-      <p class="disclaimer">Model predictions are estimates, not a confirmed diagnosis. Consult an agricultural expert.</p>
+
+<div id="comparison" class="comparison" hidden>
+    <div class="eyebrow">MODEL COMPARISON</div>
+    <h2>Three perspectives.</h2>
+    <p id="agreement"></p>
+    <div id="comparison-cards"></div>
+    <p class="research-note">
+        Confidence is not measured accuracy.
+    </p>
+</div>
+<p class="disclaimer">Model predictions are estimates, not a confirmed diagnosis. Consult an agricultural expert.</p>
     </div>
   </section>
   <section class="below" id="how">
@@ -66,7 +88,136 @@
     <div class="steps"><article><span>01</span><h3>Photograph</h3><p>Take a clear photo of one leaf, including visible symptoms.</p></article><article><span>02</span><h3>Analyze</h3><p>The trained classifier estimates the most likely class.</p></article><article><span>03</span><h3>Review</h3><p>Read the prediction and seek expert confirmation when needed.</p></article></div>
   </section>
   <section class="below crops" id="crops"><div><div class="eyebrow">SUPPORTED CROPS</div><h2>Five crops. 23 classes.</h2></div><div class="crop-list"><span>Apple</span><span>Corn</span><span>Bell pepper</span><span>Potato</span><span>Tomato</span></div></section>
-  <section class="below research" id="research"><div><div class="eyebrow">OUR RESEARCH</div><h2>Focus on the leaf,<br>not the background.</h2></div><div><p>Adaptive Background Consistency Learning (ABCL) is our proposed training method for lightweight crop disease classifiers. It aims to make predictions more consistent across changes in the image background.</p><p>Experimental results will be reported after controlled training and evaluation.</p></div></section>
+
+<section class="below research" id="research">
+    <div>
+        <div class="eyebrow">OUR RESEARCH</div>
+        <h2>Focus on the leaf,<br>not the background.</h2>
+    </div>
+    <div>
+        <p>Adaptive Background Consistency Learning (ABCL)
+        investigates whether class-dependent consistency
+        training improves generalization.</p>
+        <p>Results across three seeds show mixed improvements.
+        ABCL did not consistently outperform the original baseline.</p>
+    </div>
+</section>
+
+<section class="research-explorer" id="explorer">
+    <div class="eyebrow">EXPERIMENTAL EVIDENCE</div>
+    <h2>Explore the results.</h2>
+    <p class="research-note">
+        24 evaluated checkpoints. Results averaged across three seeds.
+    </p>
+
+    <div class="research-stats">
+        <article><strong>7</strong><span>Improved classes</span></article>
+        <article><strong>10</strong><span>Declined classes</span></article>
+        <article><strong>2</strong><span>Unchanged classes</span></article>
+    </div>
+
+    <p class="research-note">
+        ABCL versus original EfficientNetB0 on PlantDoc, per-class F1.
+    </p>
+
+    <div class="research-controls">
+        <label>Dataset
+            <select id="research-dataset">
+                <option value="PlantDoc">PlantDoc - External</option>
+                <option value="PlantVillage">PlantVillage - In-domain</option>
+            </select>
+        </label>
+
+        <label>Crop
+            <select id="research-crop"></select>
+        </label>
+
+        <label>Disease
+            <select id="research-class"></select>
+        </label>
+
+        <label>Metric
+            <select id="research-metric">
+                <option value="f1">F1-score</option>
+                <option value="recall">Recall</option>
+                <option value="precision">Precision</option>
+            </select>
+        </label>
+    </div>
+
+    <label class="controls-toggle">
+        <input type="checkbox" id="show-controls">
+        Show all experimental controls
+    </label>
+
+    <div id="research-detail" class="research-detail"></div>
+    <div id="research-bars"></div>
+    <div id="research-insight" class="research-insight"></div>
+
+    <p class="research-note">
+        Research scores are held-out test results averaged across
+        three seeds, not confidence scores from an uploaded image.
+        Differences are descriptive, not statistically established.
+    </p>
+</section>
+
+
+<section class="research-explorer" id="background-challenge">
+    <div class="eyebrow">ABCL / ROBUSTNESS LAB</div>
+    <h2>Same leaf. Different world.</h2>
+
+    <p class="research-note">
+        Explore how changing only the background affects
+        disease predictions on held-out leaf images.
+    </p>
+
+    <div class="research-stats">
+        <article><strong>90.82%</strong><span>ABCL modified accuracy</span></article>
+        <article><strong>+8.45 pp</strong><span>vs. original EfficientNetB0</span></article>
+        <article><strong>57.1%</strong><span>Relative accuracy-drop reduction</span></article>
+    </div>
+
+    <p class="research-note">
+        Research averages across three seeds.
+        138 accepted images, 20 classes, 414 background pairs.
+    </p>
+
+    <div class="research-controls">
+        <label>Case type
+            <select id="challenge-filter">
+                <option value="wins">ABCL retention wins</option>
+                <option value="failures">ABCL failure cases</option>
+                <option value="all">All test cases</option>
+            </select>
+        </label>
+
+        <label>Disease
+            <select id="challenge-disease"></select>
+        </label>
+
+        <label>Sample
+            <select id="challenge-sample"></select>
+        </label>
+    </div>
+
+    <p id="challenge-status" class="research-note" role="status">
+        Loading experimental evidence...
+    </p>
+
+    <div id="challenge-gallery"></div>
+    <div id="challenge-results"></div>
+
+    <h3>Measured background robustness</h3>
+    <div id="challenge-summary"></div>
+
+    <p class="research-note">
+        Interactive predictions are precomputed using
+        validation-selected deployment checkpoints.
+        Synthetic backgrounds are not equivalent to real field conditions.
+        Differences are descriptive, not statistically established.
+    </p>
+</section>
+
 </main>
 <footer><a class="brand" href="#doctor">ardy<span>.</span></a><span>Plant Doctor · Deep Learning project</span><a href="#doctor">Back to top ↑</a></footer>
 </body>

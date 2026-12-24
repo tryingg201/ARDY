@@ -323,9 +323,24 @@ def main():
             weights_only=True
         )
 
-        config = checkpoint["config"]
+        config = dict(checkpoint["config"])
 
-        commit = config["dataset_commit"]
+        if "backbone" not in config:
+            config["backbone"] = checkpoint["model_name"]
+
+        if config["backbone"] not in (
+            "efficientnet_b0", "mobilenet_v2"
+        ):
+            raise ValueError("Unsupported checkpoint backbone")
+
+        if "dataset_commit" in config:
+            commit = config["dataset_commit"]
+        else:
+            commit = "24f9065ba0e4323fd3611ae6bee306bdcfee536a"
+            print(
+                "WARNING: Original checkpoint has no embedded "
+                "dataset commit. Using pinned evaluation dataset."
+            )
 
     mapping = json.loads(
         git_read(
