@@ -205,3 +205,16 @@ Repository: [integration/final](https://github.com/tryingg201/ARDY/tree/integrat
 - [PlantVillage dataset](https://github.com/spMohanty/PlantVillage-Dataset).
 - [PlantDoc dataset](https://github.com/pratikkayal/PlantDoc-Dataset).
 - See the final research report for the complete five-paper literature review and bibliography.
+
+## Final Submission & Research Artifacts
+
+[Download the complete ARDY research and deployment package](https://drive.google.com/drive/folders/1grHKkVKJErBiG0V5vtIJGftFsCEsPEpW?usp=sharing)
+
+The package includes:
+- Research report and presentation.
+- Training dataset.
+- Baseline and ABCL experiment results.
+- Final evaluation metrics.
+- Background robustness evidence.
+- Deployment-ready model checkpoints and UI assets.
+
