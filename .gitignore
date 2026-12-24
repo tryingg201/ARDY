@@ -17,3 +17,6 @@ logs/
 *.h5
 *.ckpt
 # The existing legacy checkpoint is already tracked.
+
+# External datasets (clone outside the repo or here)
+data/external/

@@ -1,0 +1,73 @@
+{
+  "frozen_commit": "24f9065ba0e4323fd3611ae6bee306bdcfee536a",
+  "frozen_on": "2026-12-20",
+  "rule": "Do not change these files without agreement of the whole team; see README 'Frozen split'.",
+  "num_classes": 23,
+  "classes": [
+    "Apple___Apple_scab",
+    "Apple___Black_rot",
+    "Apple___Cedar_apple_rust",
+    "Apple___healthy",
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "Corn_(maize)___Common_rust_",
+    "Corn_(maize)___Northern_Leaf_Blight",
+    "Corn_(maize)___healthy",
+    "Pepper__bell___Bacterial_spot",
+    "Pepper__bell___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Tomato_Bacterial_spot",
+    "Tomato_Early_blight",
+    "Tomato_Late_blight",
+    "Tomato_Leaf_Mold",
+    "Tomato_Septoria_leaf_spot",
+    "Tomato_Spider_mites_Two_spotted_spider_mite",
+    "Tomato__Target_Spot",
+    "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "Tomato__Tomato_mosaic_virus",
+    "Tomato_healthy"
+  ],
+  "files": {
+    "class_mapping.json": {
+      "sha256": "709e00b4af70f858e4d7d3a0bddcd4790e766e3ff0022c4ebb8554d9faa696c3",
+      "rows": null
+    },
+    "manifests/train.csv": {
+      "sha256": "13544f088a37d4873965da0ad13844d35c37755772f0a64314be0c6f97992f6e",
+      "rows": 24473
+    },
+    "manifests/val.csv": {
+      "sha256": "d91165642d2a29de3fcd4e4ad77582810d41d20882c82b4b4a617a01f480bca5",
+      "rows": 5245
+    },
+    "manifests/test.csv": {
+      "sha256": "d900b7db5f98dbb0d0d2cfd523ba955fd5cf40eafd54466361ab889264b61a1c",
+      "rows": 5236
+    },
+    "manifests/all.csv": {
+      "sha256": "18d34f4e99c279ce11b24dce0f064d19e882774d040a6e9c562564d241d61d3f",
+      "rows": 34954
+    },
+    "manifests/val_original.csv": {
+      "sha256": "6602e5e16c498e858fbe502e1081cec8e8cf0a22f79629a994dc2c9857e2e1ab",
+      "rows": 3887
+    },
+    "manifests/test_original.csv": {
+      "sha256": "7d683ee7dc2954c8330ed3edb9fb1b39b760cfeb6779f5fa84a27e89830cdd29",
+      "rows": 3887
+    },
+    "manifests/plantdoc.csv": {
+      "sha256": "6a02c33f546945e402a022e8d7ce8b154befeabd4b583720a363f45ae7c7bbab",
+      "rows": 2578
+    },
+    "manifests/plantdoc_eval.csv": {
+      "sha256": "cf7514c3d5b457af7fc6881fe8e5af8a723937253d10b09cb34b0314f3972e21",
+      "rows": 1644
+    },
+    "manifests/removed_files.csv": {
+      "sha256": "fb2c5a231f74add22de323835b9020dcdd535d39aefb399e05519c8b8088af02",
+      "rows": 23
+    }
+  }
+}

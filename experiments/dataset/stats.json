@@ -1,0 +1,421 @@
+{
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "num_classes": 23,
+  "nested_copy": {
+    "exists": true,
+    "files": 34977,
+    "identical_to_top_level": 34977,
+    "different_or_missing": 0
+  },
+  "files_scanned_top_level": 34977,
+  "corrupt": 1,
+  "exact_duplicates_removed": 22,
+  "usable_images": 34954,
+  "leaf_groups": 21464,
+  "name_groups": 25902,
+  "same_leaf_links": {
+    "min_inliers": 10,
+    "orb_links_applied": 6387,
+    "manual_same_leaf": 21,
+    "manual_different_leaf": 6
+  },
+  "augmented_images": 8926,
+  "class_order_matches_legacy_treatments_json": true,
+  "leakage": {
+    "groups_in_more_than_one_split": 0,
+    "md5_in_more_than_one_split": 0,
+    "source_leaf_in_more_than_one_split": 0,
+    "orb_same_leaf_links_across_splits": 0,
+    "dhash_cross_split_pairs_by_max_hamming": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 2
+    },
+    "dhash_cross_split_pairs_review": {
+      "different_leaf": 2
+    }
+  },
+  "per_class": {
+    "Apple___Apple_scab": {
+      "raw": 1323,
+      "usable": 1323,
+      "train": 925,
+      "val": 204,
+      "test": 194,
+      "val_original": 46,
+      "test_original": 47,
+      "groups": 312,
+      "largest_group": 21
+    },
+    "Apple___Black_rot": {
+      "raw": 1980,
+      "usable": 1980,
+      "train": 1387,
+      "val": 297,
+      "test": 296,
+      "val_original": 77,
+      "test_original": 77,
+      "groups": 399,
+      "largest_group": 47
+    },
+    "Apple___Cedar_apple_rust": {
+      "raw": 1753,
+      "usable": 1753,
+      "train": 1224,
+      "val": 263,
+      "test": 266,
+      "val_original": 35,
+      "test_original": 29,
+      "groups": 246,
+      "largest_group": 24
+    },
+    "Apple___healthy": {
+      "raw": 2005,
+      "usable": 1997,
+      "train": 1399,
+      "val": 299,
+      "test": 299,
+      "val_original": 189,
+      "test_original": 197,
+      "groups": 1383,
+      "largest_group": 7
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "raw": 1640,
+      "usable": 1640,
+      "train": 1151,
+      "val": 245,
+      "test": 244,
+      "val_original": 54,
+      "test_original": 58,
+      "groups": 365,
+      "largest_group": 18
+    },
+    "Corn_(maize)___Common_rust_": {
+      "raw": 1905,
+      "usable": 1905,
+      "train": 1333,
+      "val": 286,
+      "test": 286,
+      "val_original": 136,
+      "test_original": 145,
+      "groups": 1069,
+      "largest_group": 10
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "raw": 1905,
+      "usable": 1905,
+      "train": 1336,
+      "val": 284,
+      "test": 285,
+      "val_original": 114,
+      "test_original": 106,
+      "groups": 681,
+      "largest_group": 13
+    },
+    "Corn_(maize)___healthy": {
+      "raw": 1857,
+      "usable": 1857,
+      "train": 1301,
+      "val": 278,
+      "test": 278,
+      "val_original": 147,
+      "test_original": 140,
+      "groups": 514,
+      "largest_group": 15
+    },
+    "Pepper__bell___Bacterial_spot": {
+      "raw": 995,
+      "usable": 995,
+      "train": 697,
+      "val": 149,
+      "test": 149,
+      "val_original": 149,
+      "test_original": 149,
+      "groups": 717,
+      "largest_group": 13
+    },
+    "Pepper__bell___healthy": {
+      "raw": 1476,
+      "usable": 1476,
+      "train": 1034,
+      "val": 220,
+      "test": 222,
+      "val_original": 220,
+      "test_original": 222,
+      "groups": 771,
+      "largest_group": 10
+    },
+    "Potato___Early_blight": {
+      "raw": 998,
+      "usable": 998,
+      "train": 698,
+      "val": 150,
+      "test": 150,
+      "val_original": 150,
+      "test_original": 150,
+      "groups": 957,
+      "largest_group": 3
+    },
+    "Potato___Late_blight": {
+      "raw": 998,
+      "usable": 998,
+      "train": 698,
+      "val": 150,
+      "test": 150,
+      "val_original": 150,
+      "test_original": 150,
+      "groups": 976,
+      "largest_group": 2
+    },
+    "Potato___healthy": {
+      "raw": 150,
+      "usable": 150,
+      "train": 105,
+      "val": 22,
+      "test": 23,
+      "val_original": 22,
+      "test_original": 23,
+      "groups": 125,
+      "largest_group": 3
+    },
+    "Tomato_Bacterial_spot": {
+      "raw": 2125,
+      "usable": 2125,
+      "train": 1487,
+      "val": 319,
+      "test": 319,
+      "val_original": 319,
+      "test_original": 319,
+      "groups": 1887,
+      "largest_group": 5
+    },
+    "Tomato_Early_blight": {
+      "raw": 998,
+      "usable": 998,
+      "train": 698,
+      "val": 150,
+      "test": 150,
+      "val_original": 150,
+      "test_original": 150,
+      "groups": 984,
+      "largest_group": 3
+    },
+    "Tomato_Late_blight": {
+      "raw": 1907,
+      "usable": 1899,
+      "train": 1330,
+      "val": 285,
+      "test": 284,
+      "val_original": 285,
+      "test_original": 284,
+      "groups": 1240,
+      "largest_group": 12
+    },
+    "Tomato_Leaf_Mold": {
+      "raw": 950,
+      "usable": 950,
+      "train": 665,
+      "val": 143,
+      "test": 142,
+      "val_original": 143,
+      "test_original": 142,
+      "groups": 934,
+      "largest_group": 3
+    },
+    "Tomato_Septoria_leaf_spot": {
+      "raw": 1769,
+      "usable": 1769,
+      "train": 1238,
+      "val": 266,
+      "test": 265,
+      "val_original": 266,
+      "test_original": 265,
+      "groups": 1271,
+      "largest_group": 10
+    },
+    "Tomato_Spider_mites_Two_spotted_spider_mite": {
+      "raw": 1674,
+      "usable": 1674,
+      "train": 1172,
+      "val": 251,
+      "test": 251,
+      "val_original": 251,
+      "test_original": 251,
+      "groups": 1671,
+      "largest_group": 2
+    },
+    "Tomato__Target_Spot": {
+      "raw": 1402,
+      "usable": 1402,
+      "train": 982,
+      "val": 210,
+      "test": 210,
+      "val_original": 210,
+      "test_original": 210,
+      "groups": 1402,
+      "largest_group": 1
+    },
+    "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+      "raw": 3207,
+      "usable": 3206,
+      "train": 2244,
+      "val": 481,
+      "test": 481,
+      "val_original": 481,
+      "test_original": 481,
+      "groups": 2012,
+      "largest_group": 20
+    },
+    "Tomato__Tomato_mosaic_virus": {
+      "raw": 371,
+      "usable": 371,
+      "train": 261,
+      "val": 55,
+      "test": 55,
+      "val_original": 55,
+      "test_original": 55,
+      "groups": 196,
+      "largest_group": 5
+    },
+    "Tomato_healthy": {
+      "raw": 1589,
+      "usable": 1583,
+      "train": 1108,
+      "val": 238,
+      "test": 237,
+      "val_original": 238,
+      "test_original": 237,
+      "groups": 1352,
+      "largest_group": 4
+    }
+  },
+  "per_split": {
+    "train": {
+      "images": 24473,
+      "augmented": 6219,
+      "original": 18254,
+      "groups": 15060
+    },
+    "val": {
+      "images": 5245,
+      "augmented": 1358,
+      "original": 3887,
+      "groups": 3187
+    },
+    "test": {
+      "images": 5236,
+      "augmented": 1349,
+      "original": 3887,
+      "groups": 3217
+    }
+  },
+  "imbalance_ratio_max_over_min": 21.4,
+  "max_group_size": 47,
+  "plantdoc": {
+    "images": 2578,
+    "corrupt": 0,
+    "shared_class_images": 1749,
+    "unmapped_images": 829,
+    "exact_overlap_with_plantvillage": 0,
+    "per_split": {
+      "train": 1592,
+      "test": 157
+    },
+    "per_mapped_class": {
+      "Apple___Apple_scab": 93,
+      "Apple___healthy": 91,
+      "Apple___Cedar_apple_rust": 89,
+      "Pepper__bell___healthy": 61,
+      "Pepper__bell___Bacterial_spot": 71,
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 68,
+      "Corn_(maize)___Northern_Leaf_Blight": 192,
+      "Corn_(maize)___Common_rust_": 116,
+      "Potato___Early_blight": 117,
+      "Potato___Late_blight": 105,
+      "Tomato_Early_blight": 88,
+      "Tomato_Septoria_leaf_spot": 151,
+      "Tomato_healthy": 63,
+      "Tomato_Bacterial_spot": 110,
+      "Tomato_Late_blight": 111,
+      "Tomato__Tomato_mosaic_virus": 54,
+      "Tomato__Tomato_YellowLeaf__Curl_Virus": 76,
+      "Tomato_Leaf_Mold": 91,
+      "Tomato_Spider_mites_Two_spotted_spider_mite": 2
+    },
+    "duplicate_sets": 84,
+    "duplicate_sets_md5": 12,
+    "eval_status": {
+      "ok": 1644,
+      "duplicate_dropped": 33,
+      "label_conflict": 72,
+      "not_shared": 829
+    },
+    "eval_images": 1644,
+    "eval_per_split": {
+      "train": 1497,
+      "test": 147
+    },
+    "eval_per_mapped_class": {
+      "Apple___Apple_scab": 92,
+      "Apple___healthy": 89,
+      "Apple___Cedar_apple_rust": 89,
+      "Pepper__bell___healthy": 61,
+      "Pepper__bell___Bacterial_spot": 67,
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": 63,
+      "Corn_(maize)___Northern_Leaf_Blight": 181,
+      "Corn_(maize)___Common_rust_": 115,
+      "Potato___Early_blight": 98,
+      "Potato___Late_blight": 92,
+      "Tomato_Early_blight": 74,
+      "Tomato_Septoria_leaf_spot": 138,
+      "Tomato_healthy": 63,
+      "Tomato_Bacterial_spot": 105,
+      "Tomato_Late_blight": 100,
+      "Tomato__Tomato_mosaic_virus": 53,
+      "Tomato__Tomato_YellowLeaf__Curl_Virus": 72,
+      "Tomato_Leaf_Mold": 90,
+      "Tomato_Spider_mites_Two_spotted_spider_mite": 2
+    },
+    "label_conflict_sets": [
+      "Bell_pepper leaf spot vs Tomato Septoria leaf spot",
+      "Corn Gray leaf spot vs Corn leaf blight",
+      "Potato leaf early blight vs Potato leaf late blight",
+      "Potato leaf early blight vs Potato leaf late blight vs Tomato leaf late blight",
+      "Potato leaf early blight vs Tomato Early blight leaf",
+      "Potato leaf early blight vs Tomato Septoria leaf spot",
+      "Potato leaf early blight vs Tomato leaf late blight",
+      "Potato leaf late blight vs Tomato Early blight leaf",
+      "Potato leaf late blight vs Tomato leaf late blight",
+      "Tomato Early blight leaf vs Tomato Septoria leaf spot",
+      "Tomato Early blight leaf vs Tomato leaf late blight",
+      "Tomato Septoria leaf spot vs Tomato leaf bacterial spot",
+      "Tomato leaf mosaic virus vs Tomato leaf yellow virus",
+      "Tomato leaf yellow virus vs Tomato mold leaf"
+    ],
+    "plantvillage_classes_without_plantdoc": [
+      "Apple___Black_rot",
+      "Corn_(maize)___healthy",
+      "Potato___healthy",
+      "Tomato__Target_Spot"
+    ],
+    "plantdoc_only_classes": [
+      "Blueberry leaf",
+      "Cherry leaf",
+      "Peach leaf",
+      "Raspberry leaf",
+      "Soyabean leaf",
+      "Squash Powdery mildew leaf",
+      "Strawberry leaf",
+      "grape leaf",
+      "grape leaf black rot"
+    ]
+  }
+}

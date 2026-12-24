@@ -1,0 +1,14 @@
+# Dataset pipeline only (not the model/API requirements).
+# Reproduces the frozen split byte-for-byte; tested with
+#   Python 3.11 + numpy 1.26.4 + Pillow 10.4.0
+#   Python 3.11 + numpy 2.0.2  + Pillow 10.4.0
+#   Python 3.12 + numpy 2.2.6  + Pillow 11.3.0   (Colab-like)
+#   Python 3.13 + numpy 2.5    + Pillow 13.0     (same versions as experiments/abcl/requirements.txt)
+numpy>=1.24
+Pillow>=10.0
+matplotlib>=3.7   # make_statistics.py chart only
+pandas>=2.0       # README loading example only
+
+# find_same_leaf.py and leakage_audit.py also need OpenCV (import cv2).
+# The ABCL environment already has opencv-python; otherwise: pip install opencv-python-headless
+# Do not install both opencv-python and opencv-python-headless in one environment.
