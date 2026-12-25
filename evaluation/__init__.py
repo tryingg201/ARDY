@@ -3,7 +3,7 @@
 The pipeline is split in two stages so it does not depend on how a model was
 trained:
 
-1. ``predict``  - run any Keras checkpoint over a manifest and save a
+1. ``predict``  - run a PyTorch or Keras checkpoint over a manifest and save a
    predictions file (one row per image, one probability column per class).
 2. ``evaluate`` / ``compare`` / ``gap`` / ``consistency`` - compute metrics
    from predictions files only. Any training code can produce a

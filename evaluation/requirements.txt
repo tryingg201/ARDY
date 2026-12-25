@@ -5,4 +5,6 @@ matplotlib>=3.7
 pillow>=10
 pytest>=7
 # predict only:
-tensorflow>=2.15
+torch>=2.7
+torchvision>=0.22
+tensorflow>=2.15   # legacy Keras model only

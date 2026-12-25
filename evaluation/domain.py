@@ -27,15 +27,29 @@ from .io import Predictions
 from .metrics import per_class_report, summary_metrics
 
 
-def load_mapping(path: str | Path, include_assumed_healthy: bool = True) -> dict[str, str]:
-    """Return {internal_class: plantdoc_class} for the shared classes."""
+def load_mapping(path: str | Path, include_assumed_healthy: bool = True,
+                 include_low_support: bool = True) -> dict[str, str]:
+    """Return {internal_class: plantdoc_class} for the shared classes.
+
+    Defaults give all 19 shared classes of the frozen PlantDoc manifest.
+    """
     cfg = json.loads(Path(path).read_text())
     out = {}
     for internal, spec in cfg["shared_classes"].items():
         if spec.get("type") == "assumed_healthy" and not include_assumed_healthy:
             continue
+        if spec.get("type") == "low_support" and not include_low_support:
+            continue
         out[internal] = spec["plantdoc"]
     return out
+
+
+# Reported variants of the shared-class set: name -> (include_assumed_healthy, include_low_support)
+GAP_VARIANTS = {
+    "shared_19": (True, True),        # primary: the frozen external manifest
+    "shared_18": (True, False),       # without spider mites (2 PlantDoc images)
+    "disease_only_15": (False, False),
+}
 
 
 def to_internal_labels(pred: Predictions, mapping: dict[str, str]) -> Predictions:

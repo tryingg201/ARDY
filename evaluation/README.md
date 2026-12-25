@@ -1,6 +1,6 @@
 # Evaluation pipeline
 
-Works on any Keras checkpoint, and on any predictions file in the format below, so it does not depend on how a model was trained.
+Works on PyTorch (torchvision EfficientNetB0 / MobileNetV2) and Keras checkpoints, and on any predictions file in the format below, so it does not depend on how a model was trained.
 
 ```
 manifest (CSV) ──predict──▶ predictions (CSV + .meta.json) ──evaluate / compare / gap / consistency──▶ reports
@@ -10,7 +10,7 @@ manifest (CSV) ──predict──▶ predictions (CSV + .meta.json) ──evalu
 
 ```bash
 pip install -r evaluation/requirements.txt   # TensorFlow is needed only for `predict`
-python -m pytest tests -q                     # 11 unit tests, no checkpoint needed
+python -m pytest tests -q                     # 13 unit tests (the PyTorch one is skipped if torch is missing), no checkpoint needed
 ```
 
 ## File formats
@@ -29,11 +29,15 @@ python -m evaluation manifest --root PlantDoc-Dataset/train --domain plantdoc --
 # 1. Leakage audit of a split manifest (fails on leaf groups or identical files crossing splits)
 python -m evaluation check-split --manifest experiments/dataset/manifests/all.csv --root plant_doctor/Dataset
 
-# 2. Predictions (once per checkpoint and evaluation set)
-python -m evaluation predict --model checkpoints/mnv2_seed0.keras --class-names checkpoints/mnv2_seed0.classes.json \
-    --preprocessing mobilenet_v2 --manifest experiments/dataset/manifests/test_original.csv --root plant_doctor/Dataset \
-    --run-name E0a_mnv2_s0 --out runs/E0a_s0/pv_test.csv
-python -m evaluation predict ... --manifest experiments/dataset/manifests/plantdoc_eval.csv --root data/external/PlantDoc-Dataset --out runs/E0a_s0/plantdoc.csv
+# 2. Predictions (once per checkpoint and evaluation set). PyTorch checkpoints from
+#    experiments/baselines and experiments/abcl (best_model.pt); preprocessing follows --arch
+python -m evaluation predict --model runs/abcl/experiments/efficientnet_b0_adaptive_seed0_*/best_model.pt \
+    --arch efficientnet_b0 --class-names experiments/dataset/class_mapping.json \
+    --manifest experiments/dataset/manifests/test_original.csv --root plant_doctor/Dataset \
+    --run-name E5_adaptive_s0 --out runs/E5_s0/pv_test.csv
+python -m evaluation predict --model .../best_model.pt --arch efficientnet_b0 --class-names experiments/dataset/class_mapping.json \
+    --manifest experiments/dataset/manifests/plantdoc_eval.csv --root data/external/PlantDoc-Dataset --out runs/E5_s0/plantdoc.csv
+# Keras models (legacy crop_model.h5): --framework keras --preprocessing legacy_rescale
 
 # 3. One model: metrics.json, per_class.csv, confusion matrix (csv and png), top_confusions.csv
 python -m evaluation evaluate --pred runs/E0a_s0/pv_test.csv --out-dir reports/E0a_s0
@@ -42,7 +46,7 @@ python -m evaluation evaluate --pred runs/E0a_s0/pv_test.csv --out-dir reports/E
 python -m evaluation compare --pred runs/E3_s0/pv_test.csv runs/E5_s0/pv_test.csv \
     --names fixed_consistency abcl --out-dir reports/compare_E3_E5_s0
 
-# 5. Controlled vs real-world gap on the 18 shared classes (also writes the 15-class disease-only variant)
+# 5. Controlled vs real-world gap on the shared classes: 19 (primary), 18 (without the 2-image spider-mite class), 15 (diseases only)
 python -m evaluation gap --internal runs/E0a_s0/pv_test.csv --external runs/E0a_s0/plantdoc.csv --out-dir reports/gap_E0a_s0
 
 # 6. Background consistency (original vs background-replaced variants, paired by image_id/source_filepath)
@@ -50,7 +54,7 @@ python -m evaluation consistency --original runs/E5_s0/pv_test.csv --variant run
     --out-dir reports/bg_E5_s0
 ```
 
-Preprocessing modes: `mobilenet_v2` (x/127.5 − 1), `efficientnet` (raw 0–255; Keras EfficientNet rescales internally), `legacy_rescale` (x/255, the old `crop_model.h5` only), `none`. **Use the mode the checkpoint was trained with.**
+Preprocessing. PyTorch: bilinear resize to 224×224, `ToTensor`, then ImageNet mean/std (`efficientnet_b0`) or x·2 − 1 (`mobilenet_v2`). This is identical to `experiments/baselines/data/dataset.py` and `experiments/abcl/paired_dataset.py` (checked: maximum tensor difference 0.0). Keras modes: `mobilenet_v2` (x/127.5 − 1), `efficientnet` (raw 0–255), `legacy_rescale` (x/255, legacy `crop_model.h5`), `none`.
 
 ## Metric definitions
 
