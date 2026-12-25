@@ -198,7 +198,8 @@ The final local verification passed loss and cache tests, 13 evaluation unit tes
 
 The final report, 13-slide presentation, original baseline artifacts, controlled training results, final evaluation evidence, and deployment archive are maintained in the shared Google Drive folder.
 
-**[Access the research artifacts on Google Drive](https://drive.google.com/drive/folders/1grHKkVKJErBiG0V5vtIJGftFsCeSPEpW)**
+**Shared Drive folder:**  
+[https://drive.google.com/drive/folders/1grHKkVKJErBiG0V5vtIJGftFsCeSPEpW](https://drive.google.com/drive/folders/1grHKkVKJErBiG0V5vtIJGftFsCEsPEpW)
 
 Repository: [integration/final](https://github.com/tryingg201/ARDY/tree/integration/final) · Final code commit: `99342b9d5e69bd6b87bf69198b532d290aa334af` (before README update).
 
