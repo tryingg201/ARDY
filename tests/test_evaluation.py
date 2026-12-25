@@ -81,7 +81,8 @@ def test_ece_perfect_calibration_zero():
 
 
 def test_domain_gap_protocols():
-    mapping = load_mapping(MAPPING)
+    assert len(load_mapping(MAPPING)) == 19
+    mapping = load_mapping(MAPPING, include_low_support=False)
     shared = [c for c in CLASSES if c in mapping]
     assert len(shared) == 18 and "Tomato__Target_Spot" not in shared
     # internal: perfect on shared classes
@@ -98,7 +99,7 @@ def test_domain_gap_protocols():
     # restricted: Target_Spot is not allowed, so the runner-up shared class is chosen
     assert res["protocols"]["restricted"]["external"]["n_images"] == 18
     assert res["external_predicted_outside_shared"] == pytest.approx(0.5)
-    no_healthy = load_mapping(MAPPING, include_assumed_healthy=False)
+    no_healthy = load_mapping(MAPPING, include_assumed_healthy=False, include_low_support=False)
     assert len(no_healthy) == 15
 
 
@@ -156,3 +157,36 @@ def test_manifest_merge_duplicates(tmp_path):
     df = pd.read_csv(out).set_index("filepath")
     g = {Path(k).name: v for k, v in df["group_id"].items()}
     assert g["x.jpg"] == g["y.jpg"] != g["z.jpg"]
+
+
+def test_mapping_matches_frozen_dataset_mapping():
+    """The evaluator's 19 shared classes are exactly those of experiments/dataset/class_mapping.json."""
+    ds = Path(__file__).resolve().parents[1] / "experiments" / "dataset" / "class_mapping.json"
+    if not ds.exists():
+        pytest.skip("experiments/dataset not on this branch")
+    frozen = {k: v["class"] for k, v in json.loads(ds.read_text())["plantdoc_to_plantvillage"].items()}
+    mine = {v: k for k, v in load_mapping(MAPPING).items()}
+    assert mine == frozen
+
+
+def test_torch_checkpoint_roundtrip(tmp_path):
+    torch = pytest.importorskip("torch")
+    from PIL import Image
+    from torchvision import models
+    from evaluation.predict import predict_manifest_torch, torch_transform
+    torch.manual_seed(0)
+    model = models.mobilenet_v2(weights=None, num_classes=3).eval()
+    ckpt = tmp_path / "best_model.pt"
+    torch.save({"model_state_dict": model.state_dict(), "epoch": 1}, ckpt)
+    paths = []
+    for i in range(4):
+        p = tmp_path / f"{i}.png"
+        Image.fromarray(np.random.default_rng(i).integers(0, 255, (60, 80, 3), dtype=np.uint8)).save(p)
+        paths.append(str(p))
+    man = pd.DataFrame({"filepath": paths, "label": ["a", "b", "c", "a"]})
+    pred = predict_manifest_torch(str(ckpt), man, ["a", "b", "c"], "mobilenet_v2", batch_size=3)
+    tf = torch_transform("mobilenet_v2")
+    with torch.no_grad():
+        x = torch.stack([tf(Image.open(p).convert("RGB")) for p in paths])
+        ref = torch.softmax(model(x).double(), 1).numpy()
+    assert np.allclose(pred.probs, ref) and pred.meta["checkpoint_info"]["epoch"] == 1

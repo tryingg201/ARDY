@@ -1,11 +1,11 @@
 {
-  "_source": "PlantDoc folder names verified against https://github.com/pratikkayal/PlantDoc-Dataset (train/ and test/). PlantVillage names are the 23 folders in plant_doctor/Dataset and the order in plant_doctor/treatments.json. Identical to experiments/dataset/class_mapping.json for these 18 classes.",
+  "_source": "PlantDoc folder names verified against https://github.com/pratikkayal/PlantDoc-Dataset. Identical to experiments/dataset/class_mapping.json (19 shared classes).",
   "_notes": [
     "Keys are internal (PlantVillage) class names exactly as the model outputs them; values are PlantDoc folder names.",
-    "'assumed_healthy' entries map a PlantVillage healthy class to a generic PlantDoc '<crop> leaf' folder. PlantDoc does not guarantee those leaves are disease-free, so results are reported with and without them.",
-    "Tomato two spotted spider mites leaf has only 2 PlantDoc images (train only), so it is excluded from the primary set and only listed for completeness.",
-    "PlantVillage classes with no PlantDoc counterpart: Apple___Black_rot, Corn_(maize)___healthy, Potato___healthy, Tomato__Target_Spot.",
-    "PlantDoc is never used for training, so the external set is ALL PlantDoc images (train + test) of the shared classes; experiments/dataset/manifests/plantdoc_eval.csv already removes duplicates."
+    "19 shared classes, as in the frozen external manifest experiments/dataset/manifests/plantdoc_eval.csv (1,644 images).",
+    "'low_support': Tomato two spotted spider mites leaf has only 2 PlantDoc images, so its F1 is either 0, 0.5-0.67 or 1 and moves the 19-class macro-F1 by up to 1/19 = 5.3 points. The 18-class score without it is reported next to the 19-class score.",
+    "'assumed_healthy' entries map a PlantVillage healthy class to a generic PlantDoc '<crop> leaf' folder. PlantDoc does not guarantee those leaves are disease-free; the 15-class disease-only score is reported as well.",
+    "PlantVillage classes with no PlantDoc counterpart: Apple___Black_rot, Corn_(maize)___healthy, Potato___healthy, Tomato__Target_Spot."
   ],
   "shared_classes": {
     "Apple___Apple_scab": {
@@ -79,12 +79,11 @@
     "Tomato_healthy": {
       "plantdoc": "Tomato leaf",
       "type": "assumed_healthy"
-    }
-  },
-  "excluded_low_support": {
+    },
     "Tomato_Spider_mites_Two_spotted_spider_mite": {
       "plantdoc": "Tomato two spotted spider mites leaf",
-      "reason": "only 2 images in PlantDoc"
+      "type": "low_support",
+      "note": "only 2 PlantDoc images"
     }
   }
 }

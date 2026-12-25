@@ -18,7 +18,7 @@ Audited commit: `fbda3a72` on `deep-learning` (legacy Plant Doctor code, model a
 
 ## Shared classes with PlantDoc
 
-`evaluation/configs/plantdoc_class_mapping.json` maps **18** classes: 15 diseases plus 3 healthy classes mapped to PlantDoc's generic "<crop> leaf" folders. It is identical to `experiments/dataset/class_mapping.json` on these 18. Not evaluable on PlantDoc: Apple Black rot, Corn healthy, Potato healthy and Tomato Target Spot (no counterpart), and spider mites (2 images).
+`evaluation/configs/plantdoc_class_mapping.json` maps the same **19** classes as `experiments/dataset/class_mapping.json` (checked by a unit test): 16 diseases, of which spider mites has only 2 PlantDoc images, plus 3 healthy classes mapped to PlantDoc's generic "<crop> leaf" folders. Results are reported for 19 classes, for 18 without spider mites, and for 15 diseases (see `methodology.md`, section 9). Not evaluable on PlantDoc: Apple Black rot, Corn healthy, Potato healthy and Tomato Target Spot, which have no counterpart.
 
 ## Verification of the final split
 
@@ -28,7 +28,7 @@ Audited commit: `fbda3a72` on `deep-learning` (legacy Plant Doctor code, model a
 
 This run checks that the pipeline works end to end. These are **not results**: the PlantVillage sample (20 images per class) overlaps the legacy training data, and only 157 images of the official PlantDoc test folder were used.
 
-| Shared classes (18), full protocol | PlantVillage sample | PlantDoc test folder |
+| 18 shared classes (no spider-mite images in this folder), full protocol | PlantVillage sample | PlantDoc test folder |
 |---|---|---|
 | Accuracy | 0.889 | 0.248 |
 | Macro F1 | 0.890 | 0.220 |

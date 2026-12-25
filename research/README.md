@@ -3,7 +3,9 @@
 Deliverables on `feature/research-evaluation`:
 
 - [Literature review of the five papers, research gap and novelty check](literature_review.md)
-- [Experimental protocol, run matrix and ablation study](experimental_protocol.md)
+- [Final methodology and experimental design](methodology.md)
+- [Final training protocol (amendment)](final_training_protocol.md)
+- [Original experimental protocol](experimental_protocol.md)
 - [Data and legacy-model audit](data_and_model_audit.md)
 - [Evaluation pipeline](../evaluation/README.md)
 

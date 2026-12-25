@@ -3,10 +3,10 @@
 Commands
     manifest     build a manifest CSV from an ImageFolder directory
     check-split  leakage audit of a train/val/test manifest (groups, identical files)
-    predict      run a Keras checkpoint over a manifest -> predictions CSV
+    predict      run a PyTorch or Keras checkpoint over a manifest -> predictions CSV
     evaluate     metrics, per-class table, confusion matrix for one predictions file
     compare      comparison table + significance tests for several predictions files
-    gap          PlantVillage vs PlantDoc performance gap on shared classes
+    gap          PlantVillage vs PlantDoc gap on the shared classes (19, 18 and 15-class variants)
     consistency  prediction stability under background replacement
 """
 from __future__ import annotations
@@ -96,15 +96,25 @@ def cmd_check_split(a):
 
 
 def cmd_predict(a):
-    from .predict import load_class_names, predict_manifest
+    from .predict import load_class_names, predict_manifest, predict_manifest_torch
     manifest = read_manifest(a.manifest, root=a.root, split=a.split)
     if a.limit:
         shuffled = manifest.sample(frac=1.0, random_state=a.seed)
         manifest = (shuffled[shuffled.groupby("label").cumcount() < a.limit]
                     .sort_values(["label", "filepath"]).reset_index(drop=True))
-    pred = predict_manifest(a.model, manifest, load_class_names(a.class_names), a.preprocessing,
-                            img_size=a.img_size, interpolation=a.interpolation,
-                            batch_size=a.batch_size, run_name=a.run_name, tta_flip=a.tta_flip)
+    framework = a.framework or ("torch" if a.model.endswith((".pt", ".pth")) else "keras")
+    classes = load_class_names(a.class_names)
+    if framework == "torch":
+        if not a.arch:
+            raise SystemExit("--arch is required for PyTorch checkpoints")
+        pred = predict_manifest_torch(a.model, manifest, classes, a.arch, img_size=a.img_size,
+                                      batch_size=a.batch_size, run_name=a.run_name, tta_flip=a.tta_flip)
+    else:
+        if not a.preprocessing:
+            raise SystemExit("--preprocessing is required for Keras models")
+        pred = predict_manifest(a.model, manifest, classes, a.preprocessing,
+                                img_size=a.img_size, interpolation=a.interpolation,
+                                batch_size=a.batch_size, run_name=a.run_name, tta_flip=a.tta_flip)
     pred.meta["manifest"] = str(a.manifest)
     pred.meta["split"] = a.split
     pred.save(a.out)
@@ -211,16 +221,14 @@ def cmd_compare(a):
 
 
 def cmd_gap(a):
-    from .domain import domain_gap, load_mapping
+    from .domain import GAP_VARIANTS, domain_gap, load_mapping
     from .plots import plot_confusion, plot_domain_gap
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
     internal, external = Predictions.load(a.internal), Predictions.load(a.external)
-    variants = {"all_shared": True}
-    if not a.only_all:
-        variants["disease_only"] = False
+    variants = {k: v for k, v in GAP_VARIANTS.items() if not a.only_all or k == "shared_19"}
     report = {}
-    for vname, incl in variants.items():
-        mapping = load_mapping(a.mapping, include_assumed_healthy=incl)
+    for vname, (healthy, low) in variants.items():
+        mapping = load_mapping(a.mapping, include_assumed_healthy=healthy, include_low_support=low)
         res = domain_gap(internal, external, mapping)
         vdir = out / vname; vdir.mkdir(exist_ok=True)
         for prot, r in res["protocols"].items():
@@ -287,9 +295,14 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("predict", help="run a checkpoint over a manifest")
     p.add_argument("--model", required=True); p.add_argument("--manifest", required=True)
-    p.add_argument("--class-names", required=True, help="JSON list / treatments.json / .txt in model output order")
-    p.add_argument("--preprocessing", required=True,
-                   choices=["legacy_rescale", "mobilenet_v2", "efficientnet", "none"])
+    p.add_argument("--class-names", required=True,
+                   help="JSON list, a JSON object with 'classes'/'class_names' (experiments/dataset/class_mapping.json, "
+                        "treatments.json) or .txt, in model output order")
+    p.add_argument("--framework", choices=["torch", "keras"],
+                   help="default: torch for .pt/.pth, keras otherwise")
+    p.add_argument("--arch", choices=["efficientnet_b0", "mobilenet_v2"], help="PyTorch architecture")
+    p.add_argument("--preprocessing", choices=["legacy_rescale", "mobilenet_v2", "efficientnet", "none"],
+                   help="Keras models only (PyTorch preprocessing follows --arch)")
     p.add_argument("--out", required=True); p.add_argument("--root"); p.add_argument("--split")
     p.add_argument("--img-size", type=int, default=224)
     p.add_argument("--interpolation", default="bilinear", choices=["nearest", "bilinear", "bicubic"])
@@ -315,7 +328,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--external", required=True, help="predictions on PlantDoc (PlantDoc label names)")
     p.add_argument("--mapping", default=str(Path(__file__).parent / "configs" / "plantdoc_class_mapping.json"))
     p.add_argument("--out-dir", required=True)
-    p.add_argument("--only-all", action="store_true", help="skip the disease-only variant")
+    p.add_argument("--only-all", action="store_true", help="only the 19-class variant")
     p.set_defaults(func=cmd_gap)
 
     p = sub.add_parser("consistency", help="stability under background replacement")

@@ -1,6 +1,6 @@
 # Experimental protocol and ablation design
 
-This protocol is fixed before final training. Any later change is recorded with its date in section 9.
+This is the original experimental plan. The experiments that were run follow the amendment in `research/final_training_protocol.md`; `research/methodology.md` describes the final design and lists every difference from this plan (section 7).
 
 ## 1. Guideline compliance
 
@@ -96,4 +96,5 @@ Anything else is reported as "no significant improvement", together with the mea
 ## 9. Change log
 
 - 2026-12-19: first version.
+- 2026-12-24: superseded for the final experiments by `final_training_protocol.md`; see `methodology.md`.
 - 2026-12-20: loss written as CE + CE + λD with λ = 1 (P4 Eq. 4); D = JS as in `experiments/abcl/losses.py`, with P4's squared L2 as ablation A6; data section points to the final split manifests.
