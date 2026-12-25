@@ -33,6 +33,8 @@ These are exploratory synthetic-background results. ABCL did not consistently im
 
 ## Methodology
 
+See the [Final Research Methodology](research/methodology.md) for the complete experimental design, mathematical formulation, evaluation protocols, and limitations.
+
 ```mermaid
 flowchart LR
     A[Original leaf] --> B[Hybrid segmentation]
@@ -173,7 +175,7 @@ python -m pytest tests/test_evaluation.py -q
 python experiments/abcl/final_evaluation.py --check-only
 ```
 
-The final local verification passed loss and cache tests, 11 evaluation unit tests, and manifest checks. The manifest-only command does not perform inference. For the background challenge, see `generate_robustness_pairs.py`, `background_robustness.py`, and `export_background_challenge.py` under `experiments/abcl/`.
+The final local verification passed loss and cache tests, 13 evaluation unit tests, and manifest checks. The manifest-only command does not perform inference. For the background challenge, see `generate_robustness_pairs.py`, `background_robustness.py`, and `export_background_challenge.py` under `experiments/abcl/`.
 
 ## Limitations
 
